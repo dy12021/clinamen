@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clinamen"
+  short_description: "用本地九十亿参数模型寻找跨领域灵感，生成画风词与创意线索"
+  default_prompt: "请用 $clinamen 为雨后校园的短片找一组意想不到的视觉风格词。"
