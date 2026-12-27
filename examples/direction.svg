@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" role="img" aria-labelledby="title">
+  <title id="title">Clinamen · 从左右分区旋转到上下分区</title>
+  <defs>
+    <g id="disc">
+      <circle r="126" fill="#e9e1cb"/>
+      <path d="M-126 0A126 126 0 0 1 126 0Q0 57-126 0Z" fill="#0686a5"/>
+      <path d="M-126 0Q0 57 126 0" stroke="#fffdf7" fill="none" stroke-width="4"/>
+      <path d="M-10-35L10-35L0-52ZM-10 59L10 59L0 76Z" fill="#0b2a36"/>
+    </g>
+  </defs>
+  <rect width="1200" height="370" rx="18" fill="#f3f1e9"/>
+  <g stroke="#0686a5" stroke-width="1.6" fill="none" opacity=".65">
+    <path d="M376 185H430m-10-10l10 10-10 10m346-10h54m-10-10l10 10-10 10"/>
+    <circle cx="210" cy="185" r="148" stroke-dasharray="2 7"/>
+    <circle cx="600" cy="185" r="148" stroke-dasharray="2 7"/>
+    <circle cx="990" cy="185" r="148" stroke-dasharray="2 7"/>
+  </g>
+  <use href="#disc" transform="translate(210 185) rotate(-90)"/>
+  <use href="#disc" transform="translate(600 185) rotate(-45)"/>
+  <use href="#disc" transform="translate(990 185)"/>
+</svg>

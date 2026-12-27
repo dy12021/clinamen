@@ -1,28 +1,39 @@
 # Clinamen
 
-**给 Agent 一个意料之外的起点。** Clinamen 用本地 9B 模型从整个有效词表里抽取引子，再把它与创作任务联系起来。你可以让 Agent 只改变开头，也可以指定哪些排名的词元能参与抽样。
+**创意 = 随机 + 判断。** 给本地 9B 模型一个创作任务，Clinamen 会从整个有效词表抽取引子。它能给每个引子写出一种用法，也能为图片或动画生成多组画风词，按主题匹配程度排序后返回一组。
 
 [Agent Skill](skills/clinamen/SKILL.md) · [Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [魔搭 ModelScope](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA) · [安装](#安装) · [采样参数](#采样参数)
 
 *Clinamen is a local Agent Skill for Chinese creative associations and visual style prompts. Install with `npx skills add dy12021/clinamen --skill clinamen`, then run the setup commands below from the installed skill directory. It returns text for people and downstream creative tools.*
 
-## 一颗光点，怎么走出队列？
+## 让 Clinamen 给自己的宣传片选画风
 
-> 怎样让整齐排列的光点中，第一颗偏离轨迹的光点带出一个意想不到的世界
+这次调用只给出影片的用途和需要介绍的内容，没写颜色、媒介或画面主体。
 
-这次 `idea` 模式抽到了 **篮球**。模型给出的联想词是「弹框」，具体用法是「**把第一次出界的那颗当成新图形的入口**」。
+> 为 Clinamen 自己的宣传视频抽一套画风和配色。介绍“创意等于随机加上判断”，展示 Agent 怎样调用模型生成创意联想和画风词，以及微调前后的实测效果。
 
-这条记录使用 v1、`seed=108`、`n=4` 和纯 `top_p=0.9`。第一步累计到 90% 概率时，保留了 3,589 个词元。「篮球」排在第 **76** 名。如果事先只取前 20 名，这次就抽不到它。
+**随机。** 模型抽到茶杯、球、龙胆泻肝丸、大象和手表。引子「球」的首词元排名第 591。当时的纯 `top_p=0.9` 保留了 3,589 个词元，因此这一步有机会抽中它。
 
-换成 `coding2video`，把想画的场景作为输入。
+**判断。** 「大象」没有提取到可用的视觉特征，其余引子形成四组候选。模型把「球」对应的方案排在首位。另一个本地文本模型复核后，四组都保留，排序没有改变。
 
-> 深海里一群发光微粒游成巨鲸，背上浮出星空
+| 模型抽到的引子 | 生成的属性或画风节选 |
+| --- | --- |
+| 球 | 中间一条宽弧把圆分成两半 |
+| 茶杯 | 银灰杯面浅弧纹，杯底细粒碎光 |
+| 龙胆泻肝丸 | 细点银粉，深靛底橙黄丸 |
+| 手表 | 墨青底白灰反边，细纹藏暗部 |
 
-鲸鱼和星空来自输入。引子之一是「橘子」，模型从中提取出「皮瓣之间露出细孔」。它把这层结构借给了鲸背。下面这组画风词在四组候选中排到了第一。
+首选方案的完整输出如下。
 
-> 半透明水影，深蓝细粒，发亮游线，背部透光孔，鲸背星空轮廓
+> 中间一道宽阔弧线，把圆面分成左右两部分，上半部用青蓝净色，下半部用米黄浅灰，弧线交界处保留浅白窄边，上半面中央印一个深色小三角，下半面中央印一个深色小三角形
 
-以上为实际运行的节选。第二次使用 v1、`seed=97`、`n=4`、`top_p=0.9`，可选文本裁判保留了四组候选。Clinamen 提供联想、画风与材质描述，后续的构图、动画和渲染由创作者或其他工具完成。
+模型同时提到了左右和上下。我们让圆面从左右分区转到上下分区，把这处方向差异用作转场。下图是根据这组词绘制的示意，动画由外部程序渲染。可查阅[本次请求、排序和筛选记录](examples/self-promo.json)。
+
+![青蓝与米黄的圆面通过旋转从左右分区变成上下分区](examples/direction.svg)
+
+## 微调的实际效果
+
+在固定引子的动画画风词测试中，底模有 **64/100** 次满足首行格式和字面限制，v1 为 **88/100** 次。检查要求给出 5 至 9 个以中文逗号分隔、无需清洗的词组，避开禁词，不直接带入题外引子。两组都用 20 道留出题，每题 5 个种子，采用相同的旧版解码设置，关闭排序和裁判。这个测试早于当前的全词表提词流程，未评价创意质量或人的偏好。详见[模型卡](https://huggingface.co/dy12021/Clinamen-9B-LoRA)。
 
 ## 安装
 
@@ -96,9 +107,9 @@ $clinamen 为“雨后校园，路灯初亮”找一组画风词。避开霓虹�
 ### 命令行
 
 ~~~sh
-python scripts/keywords.py --medium idea --topic "怎样让整齐排列的光点中，第一颗偏离轨迹的光点带出一个意想不到的世界" --seed 108 -n 4 --top-p 0.9 --no-judge
+python scripts/keywords.py --medium idea --topic "给图书馆设计一种发现陌生书籍的办法" --seed 108 -n 4 --top-p 0.9 --no-judge
 python scripts/keywords.py --medium image --topic "雨后校园，路灯初亮" --avoid "霓虹" --sampling-scope cue_start --rank-min 5 --rank-max 20 --sampling uniform
-python scripts/keywords.py --medium coding2video --topic "深海里一群发光微粒游成巨鲸，背上浮出星空" --seed 97 -n 4 --top-p 0.9 --diagnostics
+python scripts/keywords.py --medium coding2video --topic "为 Clinamen 自己的宣传视频抽一套画风和配色。介绍“创意等于随机加上判断”，展示 Agent 怎样调用模型生成创意联想和画风词，以及微调前后的实测效果。" --seed 266141005517040 -n 5 --top-p 0.9 --diagnostics
 ~~~
 
 `idea` 输出 JSON，`items` 中的 `source`、`word`、`bridge` 分别是引子、联想词和具体用法。`image` 与 `coding2video` 输出一行画风词。`-n` 是候选预算，范围为 1 到 12，默认 3。视觉模式只返回排序和筛选后首个合格的方向。
