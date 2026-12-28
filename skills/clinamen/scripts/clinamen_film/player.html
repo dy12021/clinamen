@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{background:#101616;color:#e8efe9;font:15px/1.6 'Microsoft YaHei UI','PingFang SC',sans-serif;color-scheme:dark;--hot:#e2bc75}
+*{box-sizing:border-box}body{margin:0}main{width:min(96vw,1470px);margin:0 auto;padding:1.4vh 0 4vh}
+header,footer,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+header{padding:.7rem 0 1rem}b{letter-spacing:.04em;font-size:18px}header span{letter-spacing:.17em;font-size:12px;color:var(--hot)}
+canvas{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;background:#080909;border-radius:5px}
+canvas:fullscreen{max-height:none;width:100vw;height:100vh}nav{margin:.8rem 0}input{flex:1 1 120px;min-width:75px;accent-color:var(--hot);cursor:pointer}
+select,button{background:#1f2929;color:inherit;font:inherit;padding:6px 13px;border:1px solid #435654;border-radius:5px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline-color:var(--hot)}#time,#meter{font-variant-numeric:tabular-nums;font-size:14px;color:#d1ddd8}#time{font-family:monospace}footer{border-top:1px solid #364645;padding-top:.8rem;color:#a5b8b2}
+@media(max-width:670px){nav{gap:6px}b{font-size:16px}body,select,button,#time,#meter{font-size:13px}header,footer{gap:4px}button,select{padding:6px 10px}#view{order:2;margin-left:auto}#full{order:3}#time{order:1}}
+</style></head><body><main>
+<header><b>@@TITLE@@</b><span>CLINAMEN　/　@@LOOK@@</span></header>
+<canvas id="screen" aria-label="动画预览"></canvas>
+<nav><button id="play">播放</button><input id="seek" type="range" aria-label="逐帧查看" min="0" value="0" step="1"><span id="time"></span>
+<select id="view" aria-label="对照方式"><option value="normal">正常画面</option><option value="muted">关闭标志画法</option><option value="low">绘制量最小</option><option value="high">绘制量最大</option><option value="mask" id="outline" hidden>承载面范围</option><option value="bare" id="removeMarks" hidden>仅看承载面</option></select>
+<button id="full">全屏</button></nav>
+<footer><span id="cue"></span><span id="meter"></span></footer></main>
+<script>window.filmSpec=@@SPEC@@;</script>
+<script>@@LIB@@</script>
+<script>@@SCENE@@</script>
+<script>@@PLAYER@@</script>
+</body></html>

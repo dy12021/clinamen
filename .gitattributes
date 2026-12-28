@@ -2,3 +2,6 @@
 *.png binary
 *.jpg binary
 *.webp binary
+# These small learned readouts are hashed byte-for-byte, including their original line endings.
+skills/clinamen/scripts/clinamen_runtime/projection.json binary
+skills/clinamen/scripts/clinamen_runtime/notice.json binary

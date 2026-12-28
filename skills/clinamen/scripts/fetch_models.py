@@ -1,4 +1,4 @@
-"""Install or verify only the pinned text model and Clinamen v1 LoRA files."""
+"""Install or verify pinned Clinamen models. Add --code2video for the full film pipeline."""
 import argparse
 import hashlib
 import http.client
@@ -10,6 +10,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from clinamen_runtime.paths import ADAPTER_SHA256, model_dir
+from clinamen_runtime.c2v_paths import CHECKS, RELEASE
 
 
 HUBS = {
@@ -35,6 +36,27 @@ FILES = {
         ("adapter_model.safetensors", 18164648, ADAPTER_SHA256),
     ],
 }
+
+
+for key in ("judge", "art", "bind"):
+    FILES[key] = [(name, size, h) for name, (size, h) in CHECKS[key]["files"].items()]
+
+
+def source_url(role, name, source):
+    hub, base_rev, adapter_rev = HUBS[source]
+    if role in ("art", "bind"):
+        return f"{RELEASE}/{role}-{name}"
+    if role == "judge":
+        model = CHECKS["judge"]
+        return f"{hub}/{model['repo']}/resolve/{model[source]}/{name}"
+    revision = base_rev if role == "base" else adapter_rev
+    return f"{hub}/{REPOS[role]}/resolve/{revision}/{name}"
+
+
+def roles_for(code2video=False, adapter_only=False, base_only=False):
+    bases = ("base", "judge") if code2video else ("base",)
+    adapters = ("adapter", "art", "bind") if code2video else ("adapter",)
+    return (() if adapter_only else bases) + (() if base_only else adapters)
 
 
 def verify(path, size, digest):
@@ -101,25 +123,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=HUBS, default="hf", help="hf = Hugging Face, ms = ModelScope")
     parser.add_argument("--check", action="store_true", help="verify local files offline without writing")
+    parser.add_argument("--code2video", action="store_true",
+                        help="also install Qwen3.5-9B and both Code2Video adapters from the GitHub release")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--adapter-only", action="store_true", help="skip the base model")
     group.add_argument("--base-only", action="store_true", help="skip the adapter")
     args = parser.parse_args()
-    roles = ("adapter",) if args.adapter_only else ("base",) if args.base_only else ("base", "adapter")
-    hub, base_rev, adapter_rev = HUBS[args.source]
+    roles = roles_for(args.code2video, args.adapter_only, args.base_only)
+    if len(set(map(model_dir, roles))) != len(roles):
+        raise ValueError("Use a separate directory for each backbone and adapter.")
     missing = []
     # Check every existing file before making network requests.
     for role in roles:
         folder = model_dir(role)
         print(f"{role}: {folder}", flush=True)
-        revision = base_rev if role == "base" else adapter_rev
         for name, size, digest in FILES[role]:
             dest = folder / name
             if args.check or dest.is_symlink() or dest.exists():
                 verify(dest, size, digest)
                 print(f"Verified {name}", flush=True)
             else:
-                url = f"{hub}/{REPOS[role]}/resolve/{revision}/{name}"
+                url = source_url(role, name, args.source)
                 missing.append((url, dest, size, digest))
     for url, dest, size, digest in missing:
         print(f"Fetching {dest.name} ({size:,} bytes)", flush=True)

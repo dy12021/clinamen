@@ -1,10 +1,55 @@
 # Clinamen
 
-**创意 = 随机 + 判断。** 给本地 9B 模型一个创作任务，Clinamen 会从整个有效词表抽取引子。它能给每个引子写出一种用法，也能为图片或动画生成多组画风词，按主题匹配程度排序后返回一组。
+**创意 = 随机 + 判断。** 给一句文案，Clinamen 先抽出一组画风和配色。创作 Agent 选出合适的方向，决定镜头与动作，编写绘制程序，再看渲染帧做调整。也可以只抽引子、要一行画风词，或把已有的风格带到新镜头。
 
-[Agent Skill](skills/clinamen/SKILL.md) · [Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [魔搭 ModelScope](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA) · [安装](#安装) · [采样参数](#采样参数)
+[Agent Skill](skills/clinamen/SKILL.md) · [试跑示例](#先看一段能重绘的动画) · [安装](#安装) · [API 接入](skills/clinamen/references/film-api.md) · [采样参数](#采样参数) · [Code2Video 适配器](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) · [v1 Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [v1 魔搭](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA)
 
-*Clinamen is a local Agent Skill for Chinese creative associations and visual style prompts. Install with `npx skills add dy12021/clinamen --skill clinamen`, then run the setup commands below from the installed skill directory. It returns text for people and downstream creative tools.*
+*Clinamen is a Chinese-first Agent Skill for visual ideation and code-driven animation. Try either example offline, bring your own art direction, or use the optional local 9B models. A coding agent or a host application turns the selected idea into an animation, checks real frames and exports an MP4.*
+
+## 先看一段能重绘的动画
+
+> 风吹过稻田，一只白鹭贴着水面飞远了。
+
+![白鹭蹬水起飞，水面浮出断续的蓝色倒影](examples/heron/preview.webp)
+
+模型抽到「釉彩水影」。我们把赭黄留给稻穗、嘴和眼睛，保留了白羽。蹬水时，群青沿着足迹扩散。掠水时，同一种颜料留下一段时断时续的倒影。[候选](examples/heron/options.json) · [镜头与参数](examples/heron/layout.json) · [绘制代码](examples/heron/scene.js)
+
+> 折扇徐徐展开，扇面上露出一轮落日。
+
+![纸雕折扇打开，落日随扇骨展开](examples/fan/preview.webp)
+
+得分最高的画法还带着椅脚。创作端改选原始编号 1 的纸雕方向。把圆日画进局部表面后，扇骨就能带着它一起转。合拢时只露一线，展开时整轮落日才出现在扇心。[候选](examples/fan/options.json) · [图案和验收条件](examples/fan/material.json) · [承载面程序](skills/clinamen/scripts/clinamen_film/sheet.js)
+
+克隆仓库后，在仓库根目录执行下面的命令。需要 Python 3.11，以及 PATH 中可用的 ffmpeg、ffprobe。首次安装依赖和 Chromium 需要联网。示例使用已保存的模型结果，重绘时不需要模型、GPU、账号或 API 密钥。
+
+~~~sh
+python -m pip install -r skills/clinamen/references/requirements-film.txt
+python -m playwright install chromium
+python examples/render.py fan out/fan
+python examples/render.py heron out/heron
+~~~
+
+每次指定新的空目录。打开输出目录里的 index.html 可暂停、逐帧拖动和比较局部画法。film.mp4 是无声成片。只检查关键帧可加 `--check`。示例程序会运行仓库内的绘制代码，可以先查看源码。不同机器的字体、浏览器和编码器可能导致像素差异。
+
+## 把你的文案做成动画
+
+有读写文件、运行命令和看图能力的 Agent 可以直接接手。安装下面的 Skill 和可选模型后，试着说「$clinamen 把这句文案做成短片……」。已有画风时可以直接说沿用，或者写明颜色和限制。
+
+| 你想做什么 | 入口 | 会得到什么 |
+| --- | --- | --- |
+| 抽创意或静态画风 | `scripts/keywords.py --medium idea`、`image` 或 `coding2video` | 引子和联想，或一行画风词 |
+| 让画风参与动作 | `scripts/keywords.py --medium code2video --controls` | 多个方向，每个包含取色、逐镜画法、运动、收尾和可用的控制曲线 |
+| 落到实际画面 | `scripts/film.py start` → 创作 Agent 绘制 → `proof` → `render` | 可编辑工程、逐帧播放器、实图核验和 MP4 |
+| 给消息 API 使用 | [接口和返修示例](skills/clinamen/references/film-api.md) | 由调用方传入自己的模型客户端，支持 Responses、Messages 或通用函数 |
+
+在技能目录中使用。第一条命令演示直接沿用画风，第二条需要下面的 Code2Video 模型。
+
+~~~sh
+python scripts/film.py start my-clip --brief "荷叶被雨滴压低，又把水珠弹了出去。" --provided-style "墨线勾叶，水珠只留一圈纸白"
+python scripts/keywords.py --medium code2video --topic "荷叶被雨滴压低" --shot "叶尖弹回，水珠飞向镜头" --top-p 0.9 --controls -n 4
+~~~
+
+`start` 建立工程。创作 Agent 读 HANDOFF.md、完成 film.json 和 scene.js、检查实际画面并交片。仅用消息模型时，宿主需负责运行、审阅和渲染。默认不会上传素材。收到的代码在暂存阶段不执行，请审阅后再在隔离环境运行。图案数量、运动和像素位置可以测量，画面是否好看、动作是否讲清楚仍需看成片。[完整制作步骤](skills/clinamen/references/film.md) · [模型和限制](CODE2VIDEO.md)
 
 ## 让 Clinamen 给自己的宣传片选画风
 
@@ -58,7 +103,7 @@ git clone https://github.com/dy12021/clinamen.git
 cd clinamen/skills/clinamen
 ~~~
 
-接下来在包含 `SKILL.md` 和 `requirements.txt` 的**技能目录**中操作。安装 Skill 只会取得脚本和说明，还需要本地模型与 Python 依赖。
+接下来在包含 `SKILL.md` 和 `requirements.txt` 的**技能目录**中操作。需要自动提取画风时，再配置本地模型。只用现成画风时，可直接安装上面的渲染依赖。
 
 ### 2. 准备推理环境
 
@@ -93,6 +138,18 @@ python scripts/keywords.py --topic "怎样让新同学敢于提问" --top-p 0.9 
 ~~~
 
 `--check` 只做离线校验。已有底模时，设置 `CLINAMEN_BASE` 后可加 `--adapter-only` 只下载适配器。已有适配器也可用 `--base-only`。默认位置为 `models/base` 与 `models/adapter`。普通推理仅访问本地模型。
+
+### 4. 可选的 Code2Video 模型
+
+在技能目录执行一次。该命令包含前面的 v1 文件，已有相同文件时只做哈希校验。安装完整的两个文本底模和三个适配器约需 38.3 GB 磁盘空间，另请预留 Python 环境空间。两个底模依次使用。
+
+~~~sh
+python scripts/fetch_models.py --code2video --source hf
+python scripts/fetch_models.py --code2video --check
+python scripts/film.py start my-first-film --brief "风吹过稻田，一只白鹭贴着水面飞远了。" --top-p 0.9 -n 4
+~~~
+
+也可以传 `--source ms`。两处底模来源分别固定版本，art 和 bind 从本仓库的 [v2.0.0 发布附件](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) 获取。只装模型不提供浏览器渲染环境，请同时配置上面的渲染依赖。渲染不依赖在线服务。
 
 ## 使用
 
@@ -158,12 +215,13 @@ print("，".join(look["keywords"]))
 | --- | --- |
 | 生成底模 | [unsloth/Qwen3.5-9B-Base](https://huggingface.co/unsloth/Qwen3.5-9B-Base) 的文本部分，`CLINAMEN_BASE` |
 | 生成适配器 | [Clinamen v1 LoRA](https://huggingface.co/dy12021/Clinamen-9B-LoRA)，`CLINAMEN_ADAPTER`。默认启用，`--adapter base` 可只用底模 |
-| 可选文本裁判 | 单独的 Qwen3.5-9B 对话模型，放在 `models/judge` 或设置 `CLINAMEN_JUDGE_BASE`。下载脚本不包含裁判 |
+| 指令底模 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B)，放在 `models/judge` 或设置 `CLINAMEN_JUDGE_BASE`。用于 Code2Video 设计、控制和可选复核，v1 单独运行时可省略 |
+| Code2Video 适配器 | 画风和动作使用 `models/art` 或 `CLINAMEN_ART`，数值曲线使用 `models/bind` 或 `CLINAMEN_BIND` |
 | 设备和超时 | `CLINAMEN_DEVICE` 默认 `cuda:0`，`CLINAMEN_TIMEOUT` 可设单次模型进程的超时秒数 |
 
 - v1 训练了最后 8 层中的 42 个 LoRA 分支，共 4,538,368 个参数。训练使用 240 条合成样本，开发集与留出集各 60 条，发布第 2 轮权重。适配器须配合底模使用。
 - 引子生成时不传入主题。模型生成完整引子后，再检查格式、重复项、主题和排除词。通过 `--cue` 可手动指定引子。构建联想与生成画风时才会用到示例。
-- 视觉候选先排序，再做约束检查和可选判断。裁判只否决，不重排。`--judge auto` 默认在未安装裁判时跳过判断，`--judge text` 要求启用，`--no-judge` 关闭。生成进程先退出，再按需启动裁判。
+- v1 静态画风候选先排序，再做约束检查和可选判断。裁判只否决，不重排。`--judge auto` 默认在未安装裁判时跳过判断，`--judge text` 要求启用，`--no-judge` 关闭。生成进程先退出，再按需启动裁判。
 - 高温或大范围等概率采样可能产生残缺文字。重试后仍可能少于所请求的数量。查看 `status.output` 区分正常结果、只有引子（`host-cues`）和空结果（`empty`）。程序不会用预设词替补。
 - 用 `--diagnostics` 查看阶段参数、保留数和首词元排名。需要逐步复核时，`--trace run.json` 会写入新的文件，其中包含原始输入和候选。模型、设备、批次及数值精度都可能改变结果，即使种子相同。
 

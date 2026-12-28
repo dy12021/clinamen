@@ -12,7 +12,8 @@ TEMPLATE_SHA256 = "1157a50c86745f51ecc16545426445c1dfbefe6abc0b0422bfad4f80c81c0
 
 
 def model_dir(role):
-    env = {"base": "CLINAMEN_BASE", "adapter": "CLINAMEN_ADAPTER", "judge": "CLINAMEN_JUDGE_BASE"}[role]
+    env = {"base": "CLINAMEN_BASE", "adapter": "CLINAMEN_ADAPTER", "judge": "CLINAMEN_JUDGE_BASE",
+           "art": "CLINAMEN_ART", "bind": "CLINAMEN_BIND"}[role]
     return Path(os.getenv(env) or MODELS / role).expanduser().resolve()
 
 

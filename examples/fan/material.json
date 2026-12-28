@@ -1,0 +1,72 @@
+{
+  "surface": "灰白纸面，淡黄侧影，薄红翻面，侧转时只露一面，重叠部分用暗色，亮面用浅色",
+  "signature": "纸雕层排叠，侧转时只露一面，重叠部分用暗色，亮面用浅色",
+  "palette": {
+    "ground": "#E0E0E0",
+    "front": "#FFFFFF",
+    "reverse": "#FF4444",
+    "edge": "#8B4513",
+    "accent": "#FF6600",
+    "light": "#FFFFCC"
+  },
+  "title": "Paper Fan Sunset",
+  "shots": [
+    {
+      "geometry": "radial",
+      "effect": "light",
+      "marks": [
+        {
+          "kind": "ellipse",
+          "color": "accent",
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.3,
+          "h": 0.3
+        }
+      ],
+      "count": 12,
+      "support": true,
+      "start": 0,
+      "end": 1,
+      "action": "轮廓明度随展开进度从暗变亮",
+      "carry": "扇骨暗色重叠层可见",
+      "milestones": [
+        {
+          "at": 0.01,
+          "metric": "color",
+          "key": "accent",
+          "box": [
+            0.16,
+            0.11,
+            0.68,
+            0.59
+          ],
+          "max": 0.0015,
+          "expect": "合拢时几乎看不见图样的橙色"
+        },
+        {
+          "at": 0.98,
+          "metric": "color",
+          "key": "accent",
+          "box": [
+            0.36,
+            0.17,
+            0.28,
+            0.35
+          ],
+          "min": 0.015,
+          "expect": "展开后橙色图样显露于中央"
+        }
+      ],
+      "verify": {
+        "at": 0.98,
+        "kind": "islands",
+        "count": 1
+      }
+    }
+  ],
+  "notes": [
+    "模型提供表面设计数据。几何、色彩分层与约束测量使用本地材料工具。原文优先，仍须复看。",
+    "本机指令模型的原始分片设计，创作端仅增加末帧图案数量核对。"
+  ]
+}
