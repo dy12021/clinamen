@@ -1,0 +1,490 @@
+{
+  "format": "clinamen-six-pairs/1",
+  "source": {
+    "width": 1200,
+    "height": 1200,
+    "fps": 30,
+    "frames": 300,
+    "audio": false
+  },
+  "videos": [
+    {
+      "pair": 1,
+      "brief": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+      "seed": 529117,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 338,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 490,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 190,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 6,
+      "suggested_index": 1,
+      "artist_index": 6,
+      "cue": "一座有浓密树林的大山",
+      "style": "疏林排刷笔绘，近处墨绿，远处青灰，暗面偏冷，距离越远笔触越密，亮面先扫，背阴后罩",
+      "model_control": {
+        "driver": "鲸身跃起高度",
+        "parameter": "排笔触密度",
+        "percent": [
+          0,
+          0,
+          33,
+          67,
+          100
+        ]
+      },
+      "implemented_control": {
+        "driver": "鲸身跃起高度",
+        "parameter": "排笔触密度",
+        "percent": [
+          0,
+          0,
+          33,
+          67,
+          100
+        ],
+        "origin": "clinamen",
+        "unit": "束/鲸身",
+        "range": [
+          36,
+          262
+        ],
+        "trend": "up"
+      },
+      "source_sha256": {
+        "A": "adb585964be4f6613c098c167e6ddc09ee93a3efbcb28446bdcfd21ed2e8f68a",
+        "B": "d5f04effb2f4c8e8c328677893bd04be570769203abf453f516bf34a42a422b5"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "d62974945009b3da792b33c99ac021edc95dc38fac9aaa1a04586c071975ae07"
+      }
+    },
+    {
+      "pair": 2,
+      "brief": "雨停了，一辆电车穿过长满绣球花的坡道。",
+      "seed": 534140,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 362,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 434,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 215,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 7,
+      "suggested_index": 1,
+      "artist_index": 4,
+      "cue": "校园一角的一幅画",
+      "style": "厚彩拓印，水绿面留一点紫，砖黄缝涂一点蓝，每转一下就把湿笔沿边向外挪一格",
+      "model_control": {
+        "driver": "车轮转角",
+        "parameter": "湿边离边距离",
+        "percent": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ]
+      },
+      "implemented_control": {
+        "driver": "车轮转角",
+        "parameter": "湿边离边距离",
+        "percent": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "origin": "clinamen",
+        "unit": "轨面绘制单位",
+        "range": [
+          1.5,
+          31
+        ],
+        "trend": "up"
+      },
+      "source_sha256": {
+        "A": "4d861e70e36a7b03252ef750551ceff4e709a15180663f333db761a093b8b23e",
+        "B": "2e7915d878a1e291caa6af4caa8036fc0a9aaed027567cd700b4f199217970ea"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "46ae53a4304fba9397cc5e6a26d67eb0791c89eafa6abc46bb485abe8a5521f2"
+      }
+    },
+    {
+      "pair": 3,
+      "brief": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+      "seed": 539163,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 321,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 526,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 162,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 5,
+      "suggested_index": 4,
+      "artist_index": 6,
+      "cue": "雨滴",
+      "style": "水滴拓印，深青底面，透明脊线，米白接触点，尖角最晚落墨，宽面先扫淡色，落点停笔，停留时由青向白逐渐失透",
+      "model_control": {
+        "driver": "鱼腹压过水面",
+        "parameter": "水痕失透",
+        "percent": [
+          0,
+          0,
+          48,
+          80,
+          100
+        ]
+      },
+      "implemented_control": {
+        "driver": "鱼腹压过水面",
+        "parameter": "水痕失透",
+        "percent": [
+          0,
+          0,
+          48,
+          80,
+          100
+        ],
+        "origin": "clinamen",
+        "range": [
+          0.08,
+          0.99
+        ],
+        "unit": "水膜米白墨不透明度",
+        "trend": "up"
+      },
+      "source_sha256": {
+        "A": "eee7480f8d541874457dce409ce7f8a363e37607d7508272b6c2f0febacabb62",
+        "B": "33ed34a7252a5c44943632a10c9ee47df559f04172e82668a63f09d23ff55235"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "8d42fffa6592029b4f8540f0b9054ce394356ab2fcdc195a514a6a76c28fbf8b"
+      }
+    },
+    {
+      "pair": 4,
+      "brief": "一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。",
+      "seed": 544186,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 407,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 344,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 123,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 4,
+      "suggested_index": 5,
+      "artist_index": 5,
+      "cue": "床架",
+      "style": "细密木丝织锦，淡米色细纹，骨线深蓝，挤成团的细丝沿外轮廓弯转，骨线只在压平处断开",
+      "model_control": null,
+      "implemented_control": {
+        "driver": "两侧前翅在胸背面的平均展幅",
+        "parameter": "米色并丝的透出率",
+        "percent": [
+          0,
+          10,
+          36,
+          72,
+          100
+        ],
+        "range": [
+          0.12,
+          1
+        ],
+        "unit": "比例",
+        "trend": "up",
+        "origin": "agent",
+        "reason": "原始第 5 方向的 control 为空。由两前翅相对胸背平面的展长平均值控制浅丝在深蓝骨线上的叠印强度。"
+      },
+      "source_sha256": {
+        "A": "05fb25f4b92f5d5a3202674cda0e1f606e8b38ac3f154d1e9a94b987aa0c1827",
+        "B": "ec1d67a9978001527323607423163fc281bedafcba9a40a4d9ff2dde2ea2eb99"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "80ec9016d86543292e196b8450eaed7786b11b1e051f991ef722efce1d465918"
+      }
+    },
+    {
+      "pair": 5,
+      "brief": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+      "seed": 549209,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 300,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 445,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 153,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 5,
+      "suggested_index": 5,
+      "artist_index": 0,
+      "cue": "斑马",
+      "style": "横杠分色剪影，赭黄面片上铺黑白细条，宽窄沿主脊线拉伸，亮侧条纹细，暗侧条纹粗，弯曲处沿法向偏转",
+      "model_control": {
+        "driver": "沙丘隆起高度",
+        "parameter": "条纹宽度",
+        "percent": [
+          0,
+          10,
+          40,
+          74,
+          99
+        ]
+      },
+      "implemented_control": {
+        "driver": "沙丘隆起高度",
+        "parameter": "条纹宽度",
+        "percent": [
+          0,
+          10,
+          40,
+          74,
+          99
+        ],
+        "origin": "clinamen",
+        "unit": "px",
+        "range": [
+          1.8,
+          7.6
+        ],
+        "trend": "up"
+      },
+      "source_sha256": {
+        "A": "57f64b75f028637180076a933481768366f9e32cb5ecf94c0392b006dc692186",
+        "B": "88fdf3c0e97ebe56664ed08779f3ce6223c6690ca08bcc33138b79a907ab67a9"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "74b883bd9d100b3019978abcdd7ceb2259edda088b14092fcb8393d8e7eb2a01"
+      }
+    },
+    {
+      "pair": 6,
+      "brief": "一枚齿轮开始转动，钟楼里的机械花依次盛开。",
+      "seed": 554232,
+      "policy": {
+        "rank_min": 1,
+        "rank_max": null,
+        "sampling": "weighted",
+        "temperature": 1.0,
+        "randomness": 0.0,
+        "sampling_scope": "cue",
+        "top_p": 0.92
+      },
+      "cue_source": "model",
+      "cue_sampling": "top-p",
+      "other_stages": {
+        "design": {
+          "tokens": 298,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 464,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 124,
+          "method": "greedy"
+        }
+      },
+      "requested": 7,
+      "returned": 4,
+      "suggested_index": 3,
+      "artist_index": 3,
+      "cue": "长江",
+      "style": "负形刻纸版画，黑水留白，灰流过处泛青，白泡点明黄，白墨只在靠近边缘时露出，黑块在转角处挤开",
+      "model_control": {
+        "driver": "齿轮转速",
+        "parameter": "白泡点黄",
+        "percent": [
+          0,
+          48,
+          80,
+          95,
+          100
+        ]
+      },
+      "implemented_control": {
+        "driver": "齿轮转速",
+        "parameter": "白泡点黄",
+        "percent": [
+          0,
+          48,
+          80,
+          95,
+          100
+        ],
+        "origin": "clinamen",
+        "trend": "up",
+        "unit": "齿冠主泡半径 px",
+        "range": [
+          0,
+          6.5
+        ]
+      },
+      "source_sha256": {
+        "A": "ff786cc24aa57fd48ec527fce9c1bf64ef34ac7a02c10eb1747416a5bc403826",
+        "B": "0bf0abdd3f7fd48e0884734f4169ce2cb1de215b045a75d3c62c89e4703746e2"
+      },
+      "preview": {
+        "frames": 80,
+        "fps": 8,
+        "sha256": "263874d13c8f8adc34d21c2df081f6c80055dd2d5eee799d7558ee52a1b70791"
+      }
+    }
+  ],
+  "frame_art_direction": {
+    "brief": "给六组同题代码动画的对照短片设计片头、题签、片尾和封面的统一画风与配色，分别展示两位作者完成的同一句文案。",
+    "seed": 559255,
+    "index": 0,
+    "cue": "第一条指令是",
+    "style": "单线定域速写，深黑粗线定形，淡青细线贴面，暗红小圆点标骨，靠近大面沿黑线走，经过小面转青线，遇到突出点留红点"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "medium": "code2video",
+  "selected": 3,
+  "directions": [
+    {
+      "index": 3,
+      "cue": "长江",
+      "style": "负形刻纸版画，黑水留白，灰流过处泛青，白泡点明黄，白墨只在靠近边缘时露出，黑块在转角处挤开",
+      "design": {
+        "technique": "负形刻纸版画",
+        "palette": "黑水留白，灰流过处泛青，白泡点明黄",
+        "principle": "白墨只在靠近边缘时露出，黑块在转角处挤开"
+      },
+      "shots": [
+        {
+          "scene": "一枚齿轮开始转动，钟楼里的机械花依次盛开。",
+          "next_scene": "",
+          "drawing": "齿轮齿牙以黑水勾边，花蕊用青灰晕染留白",
+          "motion": "转速加快时白泡点黄沿齿尖爆开，转角处黑块挤开缝隙",
+          "end": "末朵花瓣边缘露出白墨，青灰在齿轮阴影处泛出微光",
+          "control": {
+            "driver": "齿轮转速",
+            "parameter": "白泡点黄",
+            "percent": [
+              0,
+              48,
+              80,
+              95,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "cue": "石子",
+      "style": "碎石刻面浮雕，暗面压灰，棱线点白，高光放黄，曲面按曲率亮暗分度，转角切出一列小尖棱",
+      "design": {
+        "technique": "碎石刻面浮雕",
+        "palette": "暗面压灰，棱线点白，高光放黄",
+        "principle": "曲面按曲率亮暗分度，转角切出一列小尖棱"
+      },
+      "shots": [
+        {
+          "scene": "一枚齿轮开始转动，钟楼里的机械花依次盛开。",
+          "next_scene": "",
+          "drawing": "齿轮齿尖切白棱，钟楼花盘曲面分黄灰",
+          "motion": "齿牙咬合越快棱线越密，花盘曲率随转角堆叠小尖棱",
+          "end": "花冠边缘压灰处嵌一枚未完全闭合的锯齿",
+          "control": {
+            "driver": "齿牙咬合速度",
+            "parameter": "棱线密度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "cue": "苹果",
+      "style": "负形套色印刷，暗紫实面，薄荷细脉，暗紫轮廓，长边先暗紫，短边后薄荷，折点只留暗紫",
+      "design": {
+        "technique": "负形套色印刷",
+        "palette": "暗紫实面，薄荷细脉，暗紫轮廓",
+        "principle": "长边先暗紫，短边后薄荷，折点只留暗紫"
+      },
+      "shots": [
+        {
+          "scene": "一枚齿轮开始转动，钟楼里的机械花依次盛开。",
+          "next_scene": "",
+          "drawing": "齿轮齿牙以暗紫实面勾出，花瓣细脉分长短边染薄荷色",
+          "motion": "齿尖转动幅度增大时，花盘随折点显露薄荷侧，盛开越快细脉越密",
+          "end": "花瓣完全舒展处，仅剩暗紫轮廓框住花心，薄荷细脉隐没于暗紫底中",
+          "control": {
+            "driver": "齿尖转动幅度",
+            "parameter": "细脉密度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "cue": "熊猫",
+      "style": "双色负形剪影，浅墨暗面，纯白正面，黑斑不粘轮廓，同一平面内，受光的一面始终保持白色",
+      "design": {
+        "technique": "双色负形剪影",
+        "palette": "浅墨暗面，纯白正面，黑斑不粘轮廓",
+        "principle": "同一平面内，受光的一面始终保持白色"
+      },
+      "shots": [
+        {
+          "scene": "一枚齿轮开始转动，钟楼里的机械花依次盛开。",
+          "next_scene": "",
+          "drawing": "齿轮齿牙涂成浅墨，花房正面留白显出负形花蕾",
+          "motion": "齿牙咬合速度决定墨层厚度，带动花朵由暗转白依次绽放",
+          "end": "最后一朵花完全露出纯白正面，其余部分留作浅墨暗面",
+          "control": {
+            "driver": "齿牙咬合速度",
+            "parameter": "墨层厚度",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 298,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 464,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 124,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4536
+      ],
+      "first_ranks": [
+        1,
+        2279,
+        1026,
+        113,
+        33,
+        212,
+        15
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 7,
+      "rejections": 0,
+      "tokens": 15,
+      "non_top1": 8
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 41.593,
+    "designs": 7,
+    "transfer_review": {
+      "checked": 7,
+      "vetoes": 3,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 7,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 554232,
+    "eligible": 7,
+    "vetoes": 3,
+    "kept": 4,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 4,
+      "valid": 4,
+      "missing": 0,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17619.8,
+    "elapsed_seconds": 78.044
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "medium": "code2video",
+  "selected": 1,
+  "directions": [
+    {
+      "index": 1,
+      "cue": "咖啡",
+      "style": "浓淡双排笔侧扫，深棕面留黑，浅棕缝只露两排边，远端细窄近处稍宽，笔沿长边向远端移动时，排数减少，线条越短，排数越密",
+      "design": {
+        "technique": "浓淡双排笔侧扫",
+        "palette": "深棕面留黑，浅棕缝只露两排边，远端细窄近处稍宽",
+        "principle": "笔沿长边向远端移动时，排数减少，线条越短，排数越密"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸背用浓淡双排笔侧扫，深棕面留黑，浅棕缝只露两排边",
+          "motion": "跃起幅度越大笔沿越短越密，远端稀疏变水花银河色",
+          "end": "水花化作星尘散开，只余深棕海面留黑",
+          "control": {
+            "driver": "鲸背跃起高度",
+            "parameter": "排数",
+            "percent": [
+              99,
+              87,
+              50,
+              20,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "cue": "西红柿",
+      "style": "空心椭圆排布，赤红短条，浅黄圆点，乳白细环，每行间隔一致，随高度递增，向外偏转",
+      "design": {
+        "technique": "空心椭圆排布",
+        "palette": "赤红短条，浅黄圆点，乳白细环",
+        "principle": "每行间隔一致，随高度递增，向外偏转"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸身画成赤红短条与浅黄圆点排列的空心椭圆",
+          "motion": "跃起高度递增时向外偏转，水花化作乳白细环向外散开",
+          "end": "水环末端断续，仅余几条赤红短条指向夜空深处",
+          "control": {
+            "driver": "鲸身跃起高度",
+            "parameter": "椭圆偏转角度",
+            "percent": [
+              0,
+              0,
+              0,
+              33,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "cue": "一座有浓密树林的大山",
+      "style": "疏林排刷笔绘，近处墨绿，远处青灰，暗面偏冷，距离越远笔触越密，亮面先扫，背阴后罩",
+      "design": {
+        "technique": "疏林排刷笔绘",
+        "palette": "近处墨绿，远处青灰，暗面偏冷",
+        "principle": "距离越远笔触越密，亮面先扫，背阴后罩"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸身以排刷拉开墨绿块面，水花用青灰细密笔触密排成银河",
+          "motion": "跃起瞬间让亮面先扫出水线，背阴后罩冷灰，笔触随水花散开由粗变密",
+          "end": "尾鳍尖角处只留星点状青灰笔触，其余水痕融入夜色",
+          "control": {
+            "driver": "鲸身跃起高度",
+            "parameter": "排笔触密度",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "cue": "华北大平原",
+      "style": "扇形拼片透视，每片同灰度，重叠时新片压住旧片的亮边，相邻扇片绕同一中心旋转，每片只补出比上一片更靠近中心的侧面",
+      "design": {
+        "technique": "扇形拼片透视",
+        "palette": "每片同灰度，重叠时新片压住旧片的亮边",
+        "principle": "相邻扇片绕同一中心旋转，每片只补出比上一片更靠近中心的侧面"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸身以窄长扇片拼成，水面用同灰度扇形叠压画亮边",
+          "motion": "跃起弧度让后片绕心旋转，只补出内侧窄面",
+          "end": "水花末端扇片旋转停住，亮边化作银丝悬停",
+          "control": {
+            "driver": "鲸身跃起高度",
+            "parameter": "后片内侧窄面可见长度",
+            "percent": [
+              0,
+              12,
+              40,
+              72,
+              95
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "cue": "树",
+      "style": "分叉分形拼贴，黑赭与白青相间，外侧一片偏暖，按深度向内每层细一点，向外一层的长侧的，内侧一片偏冷",
+      "design": {
+        "technique": "分叉分形拼贴",
+        "palette": "黑赭与白青相间，外侧一片偏暖",
+        "principle": "按深度向内每层细一点，向外一层的长侧的，内侧一片偏冷"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸身用黑赭画成外宽内窄的锯齿分叉，水沫以白青细线向外辐射",
+          "motion": "跃起幅度拉大时，外侧锯齿随快慢延长，内侧细纹按深度逐层锐化",
+          "end": "水花定格为冷白青星点，紧贴深蓝夜空边缘，暖意只存于鲸背残影",
+          "control": {
+            "driver": "鲸身跃起幅度",
+            "parameter": "外侧锯齿长度",
+            "percent": [
+              0,
+              12,
+              40,
+              72,
+              95
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cue": "雪人",
+      "style": "积层色块分层，冷白层托起紫红层，外层雪白覆盖内层深红，每层只画新轮廓，厚处压低，薄处留白，由上往下堆叠",
+      "design": {
+        "technique": "积层色块分层",
+        "palette": "冷白层托起紫红层，外层雪白覆盖内层深红",
+        "principle": "每层只画新轮廓，厚处压低，薄处留白，由上往下堆叠"
+      },
+      "shots": [
+        {
+          "scene": "一条鲸从夜海跃起，溅出的水花变成了银河。",
+          "next_scene": "",
+          "drawing": "鲸背厚压冷白托紫红，脊线勾勒跃起轮廓",
+          "motion": "跃起幅度拉开层距，水花薄处留白显形",
+          "end": "水弧顶端积雪白层，银粉散落夜海深红处",
+          "control": {
+            "driver": "鲸背跃起高度",
+            "parameter": "轮廓轮廓长度",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 338,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 490,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 190,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4474
+      ],
+      "first_ranks": [
+        37,
+        23,
+        15,
+        706,
+        1158,
+        42,
+        136
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 8,
+      "rejections": 1,
+      "tokens": 24,
+      "non_top1": 13
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 47.032,
+    "designs": 7,
+    "transfer_review": {
+      "checked": 7,
+      "vetoes": 1,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 7,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 529117,
+    "eligible": 7,
+    "vetoes": 1,
+    "kept": 6,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 6,
+      "valid": 6,
+      "missing": 0,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17634.3,
+    "elapsed_seconds": 108.414
+  }
+}

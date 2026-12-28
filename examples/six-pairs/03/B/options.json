@@ -1,0 +1,272 @@
+{
+  "medium": "code2video",
+  "selected": 4,
+  "directions": [
+    {
+      "index": 4,
+      "cue": "书包",
+      "style": "单轴纸带卷曲卷边，淡米纸白与深蓝边线，背面暗面用深灰，转动时近处纸面折回变深，远处侧面翻面显蓝",
+      "design": {
+        "technique": "单轴纸带卷曲卷边",
+        "palette": "淡米纸白与深蓝边线，背面暗面用深灰",
+        "principle": "转动时近处纸面折回变深，远处侧面翻面显蓝"
+      },
+      "shots": [
+        {
+          "scene": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+          "next_scene": "",
+          "drawing": "翠鸟以深蓝边线勾勒尖喙，小鱼用淡米纸白绘在单轴卷曲的喙端",
+          "motion": "扎水时纸带背面翻出深灰，破水瞬间近处折回变深，远处侧面显蓝",
+          "end": "叼鱼破出后，纸带卷边定格，深蓝边线清晰可见",
+          "control": {
+            "driver": "鱼身破水速度",
+            "parameter": "纸带背面深灰面积",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "cue": "电脑主机",
+      "style": "热浪透视剪影，浅红长边，蓝白短边，暗青缝隙，受挤时短边拉长，缝隙张开，暗青层向两长边扩散",
+      "design": {
+        "technique": "热浪透视剪影",
+        "palette": "浅红长边，蓝白短边，暗青缝隙",
+        "principle": "受挤时短边拉长，缝隙张开，暗青层向两长边扩散"
+      },
+      "shots": [
+        {
+          "scene": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+          "next_scene": "",
+          "drawing": "翠鸟剪影，浅红长边与蓝白短边交错，暗青缝隙勾勒水面边缘",
+          "motion": "扎水时短边紧缩拉长，破水瞬间缝隙张开，暗青层向两侧长边快速扩散",
+          "end": "尾鱼半露水面，翠鸟颈背暗青层仍向外延展，短边保持拉伸紧绷状",
+          "control": {
+            "driver": "鱼身破水速度",
+            "parameter": "暗青层横向宽度",
+            "percent": [
+              0,
+              0,
+              0,
+              48,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "cue": "北方冬天",
+      "style": "冻裂长弧铺面，白铺面，蓝裂格，黑点簇，细长面分色，窄处断，黑点沿冷区向暖区散",
+      "design": {
+        "technique": "冻裂长弧铺面",
+        "palette": "白铺面，蓝裂格，黑点簇",
+        "principle": "细长面分色，窄处断，黑点沿冷区向暖区散"
+      },
+      "shots": [
+        {
+          "scene": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+          "next_scene": "",
+          "drawing": "翠鸟尾羽化蓝裂格，鱼身绘黑点簇沿冷暖区散开",
+          "motion": "破水瞬间白铺面被细长面分色撕裂，断处可见黑点密集向暖区流溢",
+          "end": "尾羽尖端留窄处断痕，黑点簇在冷区边缘定格",
+          "control": {
+            "driver": "鱼身破水速度",
+            "parameter": "黑点簇密度",
+            "percent": [
+              0,
+              0,
+              48,
+              80,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "cue": "雨滴",
+      "style": "水滴拓印，深青底面，透明脊线，米白接触点，尖角最晚落墨，宽面先扫淡色，落点停笔，停留时由青向白逐渐失透",
+      "design": {
+        "technique": "水滴拓印",
+        "palette": "深青底面，透明脊线，米白接触点",
+        "principle": "尖角最晚落墨，宽面先扫淡色，落点停笔，停留时由青向白逐渐失透"
+      },
+      "shots": [
+        {
+          "scene": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+          "next_scene": "",
+          "drawing": "翠鸟尾羽用深青尖角先落，胸腹面以米白宽笔扫出透明脊线",
+          "motion": "扎水瞬间鱼腹压过水面，水痕由青向白失透，破水时水珠在米白点停留",
+          "end": "尖角最晚离开，残留水迹自深青底面向中心晕散，末梢水珠悬停不落",
+          "control": {
+            "driver": "鱼腹压过水面",
+            "parameter": "水痕失透",
+            "percent": [
+              0,
+              0,
+              48,
+              80,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "cue": "广州酒店客房用品",
+      "style": "骨线外拓排印，青黄红分内外层，每层只停一格，外排每片比内排晚一帧，错位一格",
+      "design": {
+        "technique": "骨线外拓排印",
+        "palette": "青黄红分内外层",
+        "principle": "每层只停一格，外排每片比内排晚一帧，错位一格"
+      },
+      "shots": [
+        {
+          "scene": "一只翠鸟扎进水里，叼着一尾小鱼破水而出。",
+          "next_scene": "",
+          "drawing": "翠鸟鱼身用青黄红三层骨线，每层停一格，外排错位一格",
+          "motion": "入水时外排晚一帧只停一格，叼鱼时红层加速比青层快半拍",
+          "end": "破水瞬间外排骨线拉成细长残影，内层红黄仍留在原处",
+          "control": {
+            "driver": "鱼身入水深度",
+            "parameter": "红层错位偏移",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 321,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 526,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 162,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4536
+      ],
+      "first_ranks": [
+        6,
+        658,
+        323,
+        84,
+        75,
+        1712,
+        151
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 7,
+      "rejections": 0,
+      "tokens": 21,
+      "non_top1": 15
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 23.735,
+    "designs": 7,
+    "transfer_review": {
+      "checked": 7,
+      "vetoes": 2,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 7,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 539163,
+    "eligible": 7,
+    "vetoes": 2,
+    "kept": 5,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 5,
+      "valid": 5,
+      "missing": 0,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17635.9,
+    "elapsed_seconds": 86.131
+  }
+}

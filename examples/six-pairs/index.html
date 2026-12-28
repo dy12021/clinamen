@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>先看画面，再揭晓 · Clinamen</title>
+<style>
+:root{--ink:#191e1c;--paper:#f7f3e8;--dim:#475954;--stamp:#ae3328;--mint:#88bdb6;--rule:#c3c7bd;--book:Georgia,'Times New Roman',serif;--title:'Noto Serif SC','Songti SC',STSong,SimSun,serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,'Microsoft YaHei',sans-serif;margin:0;padding:0 20px 18px}main,header,footer{width:min(100%,984px);margin:auto}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:6px 13px;font-weight:650}button:focus-visible,a:focus-visible{outline:2px dashed var(--stamp);outline-offset:4px}button:hover,a:hover,.red{color:var(--stamp)}[hidden]{display:none!important}
+header,nav,.act,footer,.brand,.result,.notes{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid var(--ink);min-height:74px}.brand{gap:26px}b{font:italic 700 36px/1 var(--book);letter-spacing:-2px}.brand span{font-size:15px;font-weight:700;letter-spacing:.1em;border-left:2px solid;padding-left:17px;position:relative}.brand span:before{content:'';display:block;width:8px;height:8px;position:absolute;top:1px;left:-5px;background:var(--stamp);border-radius:50%}#mode{font-size:14px;padding:0}
+nav{gap:4px;display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--rule)}
+nav button{position:relative;white-space:nowrap;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 0;font-size:15px}
+i{font:italic 700 20px var(--book)}
+nav button[aria-current=true]{color:var(--stamp)}nav button[aria-current=true]:after{content:'';position:absolute;left:5%;right:5%;height:3px;background:var(--ink);bottom:-2px}
+nav button.marked:before{content:'';height:6px;width:6px;position:absolute;right:3px;top:8px;border-radius:50%;background:var(--stamp)}
+h1{font-family:var(--title);font-size:clamp(20px,2.3vw,31px);line-height:1.65;text-align:center;letter-spacing:.02em;text-wrap:balance;margin:18px auto 21px}
+#art{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:min(100%,max(625px,calc(200svh - 800px)));margin:auto}#art button{padding:0;min-width:0}
+.crop{display:block;aspect-ratio:1;overflow:hidden;outline:2px solid var(--ink);outline-offset:3px;background:#eae5d8;position:relative}
+.crop img{width:202.173913043%;height:100%;display:block;pointer-events:none;position:absolute;top:0}
+.crop img[data-side=A]{left:0}.crop img[data-side=B]{right:0}
+.legend{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;font-size:17px}.legend:before,.legend:after{content:'';width:32px;display:block;height:2px;background:var(--mint);transform:rotate(-4deg)}
+#art button[aria-pressed=true] .legend{color:var(--stamp)}#art button[aria-pressed=true] .crop{outline:3px solid var(--stamp)}
+.act{margin:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0}.act button{white-space:nowrap}.act>button{font-size:15px}.choose{display:flex;gap:11px;align-items:center}.choose button{border:1px solid;padding:6px 22px;font-size:15px}#show{background:var(--ink);color:var(--paper);border-color:var(--ink)}#show:hover{background:var(--stamp)}#both[aria-pressed=true]{color:var(--stamp)}
+#help{font-size:15px;text-align:center;margin:16px auto;text-wrap:balance;color:var(--dim)}
+.notes{align-items:start;gap:24px}.notes p{margin:5px auto;font-size:15px;flex:1}.notes strong{display:block;font-size:17px;font-family:var(--title);margin-bottom:5px}
+.result{gap:8px;justify-content:center;margin:9px auto 21px;flex-wrap:wrap}.result span{font-size:15px;font-weight:600;padding:3px 8px;border-bottom:2px solid var(--mint)}
+footer{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px;color:var(--dim);font-size:13px;flex-wrap:wrap}footer button{padding:3px}
+#error{color:var(--stamp);text-align:center}
+@media(max-width:760px){nav button{flex-direction:column;gap:0;font-size:13px;padding:8px 0}.brand span{display:none}b{font-size:29px}header{min-height:62px}.legend{font-size:14px;gap:5px}.legend:before,.legend:after{width:14px}.act{gap:4px}.act>button{font-size:14px;padding:7px 2px}.choose{gap:6px}.choose button{padding:6px 9px;font-size:13px}.notes{gap:9px;display:block}.notes p{margin:15px 0}.result{gap:4px}.result span{font-size:13px;padding:4px}.crop{outline-width:1px;outline-offset:2px}#art{gap:12px}h1 .clause{display:block}body{padding:0 14px 14px}}
+@media(max-width:485px){.legend:before,.legend:after{display:none}nav button{font-size:11px}h1{font-size:19px;line-height:1.5}#help{font-size:14px}#mode{font-size:13px}footer{font-size:12px}.act .choose button{padding:7px 5px}nav button.marked:before{top:8px;right:5px}.act>button{font-size:12px}}
+@media(max-width:355px){body{padding:0 9px 14px}.legend{font-size:12px}#mode{font-size:12px}.act .choose button{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><b>Clinamen</b><span>同题放映室</span></div>
+<button type="button" id="mode">全部揭晓 ↗</button>
+</header>
+<main>
+<nav aria-label="切换题目"></nav>
+<h1 id="brief"></h1>
+<div id="art">
+<button type="button"><span class="crop"><img alt=""></span><span class="legend"></span></button>
+<button type="button"><span class="crop"><img alt=""></span><span class="legend"></span></button>
+</div>
+<p id="error" hidden>请完整解压文件夹后再打开此页，保留 01 到 06 文件夹里的 pair.webp。</p>
+<div class="act">
+<button type="button" id="prev">← 上一组</button>
+<div class="choose"><button type="button" id="both">难分高下</button><button type="button" id="show">揭晓本组</button></div>
+<button type="button" id="next">下一组 →</button>
+</div>
+<p aria-live="polite" id="help"></p>
+<div id="ledger" class="result"></div>
+<div class="notes" hidden><p></p><p></p></div>
+</main>
+<footer>
+<span>10 秒循环 · 8 fps 小样 · 每组独立随机左右</span>
+<span>选择仅在本页保留</span>
+<button type="button" id="reset">重新打乱 ↻</button>
+</footer>
+<script>
+'use strict'
+const catalog=[
+ ['鲸跃星河','一条鲸从夜海跃起，溅出的水花变成了银河。','跟着水滴看，它们沿鲸的轨迹散开，在空中接成银河的旋臂。','抽到「一座有浓密树林的大山」，就把排刷笔束用在鲸背上。鲸跃得越高，笔束越密。'],
+ ['雨后电车','雨停了，一辆电车穿过长满绣球花的坡道。','镜头从叶尖水珠转向朱红电车，湿路上的倒影随着车身离开而散开。','「校园一角的一幅画」带出厚彩拓印。轮子多转一圈，蓝色湿笔就往轨道外挪一格。'],
+ ['翠鸟入水','一只翠鸟扎进水里，叼着一尾小鱼破水而出。','镜头跟随翠鸟潜到水下，衔鱼上冲时重新露出暖色的山影。','用「雨滴」拓印水膜。鱼腹扯起的一笔水痕逐渐失透，由青变白。'],
+ ['瓷片成蝶','一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。','172 片碎瓷带着杯壁的青花和金边，转向后拼出四片翅膀。','「床架」带出木丝织锦。79 片碎瓷转身换成翼片和躯干。翼展控制细丝显色，曲线由创作 Agent 补写。'],
+ ['沙海古城','风卷起沙丘，一座失落的古城从沙海里露了出来。','风吹薄了沙幕，露出绿松石色的穹顶、拱门和台阶。','把「斑马」的条纹弯成沙脊。峰顶升高，黑色刀口就变宽。'],
+ ['钟楼花开','一枚齿轮开始转动，钟楼里的机械花依次盛开。','金光顺着铜管爬升，青绿、胭脂和瓷白色的花瓣依次展开。','把「长江」的浪头刻进齿轮。转速升高，齿尖的明黄飞点变大，花瓣逐层露白。']
+]
+const $=s=>document.querySelector(s)
+const $$=s=>Array.from(document.querySelectorAll(s))
+const names=['A　未用 Skill','B　使用 Clinamen']
+const number=i=>String(i+1).padStart(2,'0')
+let page=0,swap=[],chosen=[],open=[]
+function shuffle(){
+ swap=Array.from(crypto.getRandomValues(new Uint8Array(catalog.length)),n=>n&1)
+ chosen=catalog.map(()=>null)
+ open=catalog.map(()=>false)
+}
+function display(i=page){
+ const index=(i+catalog.length)%catalog.length
+ const fresh=index!==page||!$('#art img').hasAttribute('src')
+ page=index
+ const row=catalog[page],answer=open[page],pick=chosen[page]
+ const parts=row[1].split('，')
+ const rest=document.createElement('span');rest.className='clause';rest.textContent=parts.slice(1).join('，')
+ $('#brief').replaceChildren(document.createTextNode(parts[0]+'，'),rest)
+ $('nav').querySelectorAll('button').forEach((btn,j)=>{
+   btn.setAttribute('aria-current',String(j===page))
+   btn.classList.toggle('marked',chosen[j]!==null)
+ })
+ if(fresh)$('#error').hidden=true
+ $$('#art button').forEach((button,j)=>{
+   const side=j^swap[page],image=button.querySelector('img')
+   const title=answer?names[side]:(j?'右侧':'左侧')
+   if(fresh)image.src=number(page)+'/pair.webp'
+   image.dataset.side=side?'B':'A'
+   button.querySelector('.legend').textContent=(pick===side?'✓ ':'')+title
+   button.setAttribute('aria-pressed',String(pick===side))
+   button.setAttribute('aria-label','选择'+title)
+   const t=document.createElement('strong');t.textContent=(j?'右侧 · ':'左侧 · ')+names[side]
+   $$('.notes p')[j].replaceChildren(t,document.createTextNode(row[2+side]))
+ })
+ $('.notes').hidden=!answer
+ if(!answer)$$('.notes p').forEach(el=>el.replaceChildren())
+ $('#show').textContent=answer?'收起身份':'揭晓本组'
+ $('#both').setAttribute('aria-pressed',String(pick===2))
+ $('#help').textContent=answer?'A 自由创作，B 从 9B 的提案中选画法再写程序。每支都在独立会话中完成。':pick===null?'点一下更喜欢的画面。可以先看完六组，再一起揭晓。':'选好了。换组前可以更改选择，或点一下相同选项取消。'
+ $('#mode').textContent=open.every(Boolean)?'隐藏全部身份':'全部揭晓 ↗'
+ $('#ledger').replaceChildren()
+ chosen.forEach((p,j)=>{
+   if(p===null)return
+   const vote=document.createElement('span')
+   const choice=p===2?'难分高下':open[j]?'AB'[p]:(p^swap[j])?'右侧':'左侧'
+   vote.textContent=number(j)+'　'+choice
+   $('#ledger').append(vote)
+ })
+}
+catalog.forEach((row,j)=>{
+ const button=document.createElement('button')
+ const idx=document.createElement('i');idx.textContent=number(j)
+ button.type='button';button.append(idx,document.createTextNode(row[0]))
+ button.onclick=()=>display(j)
+ $('nav').append(button)
+})
+function select(n){chosen[page]=chosen[page]===n?null:n;display()}
+$$('#art button').forEach((btn,j)=>{
+ btn.onclick=()=>select(j^swap[page])
+ btn.querySelector('img').onerror=()=>{$('#error').hidden=false}
+})
+$('#mode').onclick=()=>{open.fill(!open.every(Boolean));display()}
+$('#show').onclick=()=>{open[page]=!open[page];display()}
+$('#both').onclick=()=>select(2)
+$('#reset').onclick=()=>{
+ if(chosen.some(item=>item!==null)&&!confirm('清空本轮选择并重新打乱？'))return
+ shuffle();display(0)
+}
+$('#prev').onclick=()=>display(page-1)
+$('#next').onclick=()=>display(page+1)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowLeft')display(page-1)
+ if(e.key==='ArrowRight')display(page+1)
+ if(/^[1-6]$/.test(e.key))display(Number(e.key)-1)
+})
+shuffle()
+display()
+</script>
+</body>
+</html>

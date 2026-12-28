@@ -1,0 +1,232 @@
+{
+  "medium": "code2video",
+  "selected": 5,
+  "directions": [
+    {
+      "index": 5,
+      "cue": "床架",
+      "style": "细密木丝织锦，淡米色细纹，骨线深蓝，挤成团的细丝沿外轮廓弯转，骨线只在压平处断开",
+      "design": {
+        "technique": "细密木丝织锦",
+        "palette": "淡米色细纹，骨线深蓝",
+        "principle": "挤成团的细丝沿外轮廓弯转，骨线只在压平处断开"
+      },
+      "shots": [
+        {
+          "scene": "一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。",
+          "next_scene": "",
+          "drawing": "杯身骨线深蓝弯转，细丝团块沿外沿盘绕成蝶翼轮廓",
+          "motion": "杯碎瞬间骨线在压平处断开，振翅幅度令细丝团块由散转密",
+          "end": "蝶翼骨线末端收束为淡米色细纹，边缘残留未压平的细丝弯转",
+          "control": null
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "cue": "橙子",
+      "style": "弯月分彩剪影，亮面杏黄，阴侧橙红，底部压一条深色橙，受光侧用浅橘色，背光侧加深橙，切点分开",
+      "design": {
+        "technique": "弯月分彩剪影",
+        "palette": "亮面杏黄，阴侧橙红，底部压一条深色橙",
+        "principle": "受光侧用浅橘色，背光侧加深橙，切点分开"
+      },
+      "shots": [
+        {
+          "scene": "一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。",
+          "next_scene": "",
+          "drawing": "杯口碎边用亮杏黄剪影，翅膀轮廓涂阴侧橙红，翅脉以深色橙勾边",
+          "motion": "蝶翼开合由跌落缓滞驱动，切口随振频将深橙推远，亮面杏黄随角度切分旋转",
+          "end": "停驻处残片化作半透杏黄光斑，背光侧留窄条深色橙作振翅余势",
+          "control": {
+            "driver": "蝶翼开合角度",
+            "parameter": "翅脉轮廓长度",
+            "percent": [
+              0,
+              12,
+              48,
+              75,
+              95
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "cue": "食物",
+      "style": "薄纸撕缝素描，暖杏底配青灰缝，亮白处叠一条细线，缝隙始终贴着亮边，亮点只从细线尖端向外延伸",
+      "design": {
+        "technique": "薄纸撕缝素描",
+        "palette": "暖杏底配青灰缝，亮白处叠一条细线",
+        "principle": "缝隙始终贴着亮边，亮点只从细线尖端向外延伸"
+      },
+      "shots": [
+        {
+          "scene": "一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。",
+          "next_scene": "",
+          "drawing": "杯沿撕缝配暖杏底，青灰细线叠亮白边",
+          "motion": "跌碎时碎片沿亮线尖端振翅，幅度随振频变细密",
+          "end": "蝴蝶收翼处仅留青灰缝隙边缘，尖端亮点渐隐",
+          "control": {
+            "driver": "碎片振频",
+            "parameter": "细线密度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cue": "微型计算机",
+      "style": "分形错格剪影，铜绿锈斑从边缘向内侧呈锯齿状延伸，小格内每绕一圈，错层就变一截，露出下一层色",
+      "design": {
+        "technique": "分形错格剪影",
+        "palette": "铜绿锈斑从边缘向内侧呈锯齿状延伸",
+        "principle": "小格内每绕一圈，错层就变一截，露出下一层色"
+      },
+      "shots": [
+        {
+          "scene": "一只瓷杯跌碎了，碎片在半空中拼成一只振翅的蝴蝶。",
+          "next_scene": "",
+          "drawing": "杯口裂纹呈铜绿锯齿分形剪影",
+          "motion": "碎裂时按振翅频率加快错层速度",
+          "end": "蝴蝶扇翼边缘露出下一层青蓝锈斑",
+          "control": {
+            "driver": "杯体碎裂速度",
+            "parameter": "铜绿分形锯齿长度",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 407,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 344,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 123,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4536,
+        4474
+      ],
+      "first_ranks": [
+        136,
+        299,
+        2660,
+        120,
+        40,
+        51,
+        40
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 8,
+      "rejections": 1,
+      "tokens": 30,
+      "non_top1": 15
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 18.531,
+    "designs": 5,
+    "transfer_review": {
+      "checked": 5,
+      "vetoes": 1,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 5,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 544186,
+    "eligible": 5,
+    "vetoes": 1,
+    "kept": 4,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 4,
+      "valid": 3,
+      "missing": 1,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17630.5,
+    "elapsed_seconds": 57.445
+  }
+}

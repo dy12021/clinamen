@@ -1,0 +1,5 @@
+*/brief.json -text whitespace=cr-at-eol
+*/options.json -text whitespace=cr-at-eol
+*/selected.json -text whitespace=cr-at-eol
+# Retain the verified JS bytes in each export.
+*/scene.js -text whitespace=cr-at-eol

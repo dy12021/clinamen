@@ -1,0 +1,272 @@
+{
+  "medium": "code2video",
+  "selected": 5,
+  "directions": [
+    {
+      "index": 5,
+      "cue": "鸡蛋",
+      "style": "热胀冷缩水渍彩墨，黄心白底，浅褐向外晕染，中心越热，外沿水迹越深，扩散范围随温度变大",
+      "design": {
+        "technique": "热胀冷缩水渍彩墨",
+        "palette": "黄心白底，浅褐向外晕染",
+        "principle": "中心越热，外沿水迹越深，扩散范围随温度变大"
+      },
+      "shots": [
+        {
+          "scene": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+          "next_scene": "",
+          "drawing": "沙丘古城用黄心白底向外晕染，浅褐水迹随热扩散",
+          "motion": "风卷幅度大则中心越热，外沿水迹越深且扩散范围变大",
+          "end": "古城轮廓清晰显露，边缘残留深褐水迹向外延伸",
+          "control": {
+            "driver": "风卷幅度",
+            "parameter": "水迹深度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cue": "苹果",
+      "style": "斜切棱体刻面，冷灰面与暖金脊线相嵌，受光侧棱依次抬高，转角处阴影逐渐拉长",
+      "design": {
+        "technique": "斜切棱体刻面",
+        "palette": "冷灰面与暖金脊线相嵌",
+        "principle": "受光侧棱依次抬高，转角处阴影逐渐拉长"
+      },
+      "shots": [
+        {
+          "scene": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+          "next_scene": "",
+          "drawing": "古城塔身用冷灰刻面与暖金脊线嵌出斜切棱体",
+          "motion": "风卷沙粒抬高受光侧棱，转角阴影随起伏渐长",
+          "end": "沙海退去后只剩棱角分明、脊线发光的塔尖",
+          "control": {
+            "driver": "风卷沙粒速度",
+            "parameter": "受光侧棱高度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "cue": "斑马",
+      "style": "横杠分色剪影，赭黄面片上铺黑白细条，宽窄沿主脊线拉伸，亮侧条纹细，暗侧条纹粗，弯曲处沿法向偏转",
+      "design": {
+        "technique": "横杠分色剪影",
+        "palette": "赭黄面片上铺黑白细条，宽窄沿主脊线拉伸",
+        "principle": "亮侧条纹细，暗侧条纹粗，弯曲处沿法向偏转"
+      },
+      "shots": [
+        {
+          "scene": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+          "next_scene": "",
+          "drawing": "赭黄古城铺黑白细条，沿主脊线拉宽，亮侧纹密暗侧纹粗",
+          "motion": "沙丘隆起时古城脊线随法向偏转，条纹沿曲面加粗",
+          "end": "古城露出后脊线处留粗黑弯纹，暗侧条纹末端残留细密亮斑",
+          "control": {
+            "driver": "沙丘隆起高度",
+            "parameter": "条纹宽度",
+            "percent": [
+              0,
+              10,
+              40,
+              74,
+              99
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "cue": "冰箱",
+      "style": "磁隙拓印，青白平面贴暖色硬边，侧影越薄，暖边越窄，转角处磁隙断成尖点",
+      "design": {
+        "technique": "磁隙拓印",
+        "palette": "青白平面贴暖色硬边",
+        "principle": "侧影越薄，暖边越窄，转角处磁隙断成尖点"
+      },
+      "shots": [
+        {
+          "scene": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+          "next_scene": "",
+          "drawing": "古城侧影以青白硬边勾画，磁隙断成尖点角",
+          "motion": "风卷幅度随沙丘起伏，暖色硬边由宽渐窄",
+          "end": "露出部分棱角锐利，残留暖边紧贴轮廓边缘",
+          "control": {
+            "driver": "风卷幅度",
+            "parameter": "暖边宽度",
+            "percent": [
+              99,
+              79,
+              49,
+              20,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cue": "超市优惠券",
+      "style": "折痕剪纸，暗面留黑，亮面分青红两色，取两个折角向中心折叠，折叠线随距离变密",
+      "design": {
+        "technique": "折痕剪纸",
+        "palette": "暗面留黑，亮面分青红两色",
+        "principle": "取两个折角向中心折叠，折叠线随距离变密"
+      },
+      "shots": [
+        {
+          "scene": "风卷起沙丘，一座失落的古城从沙海里露了出来。",
+          "next_scene": "",
+          "drawing": "古城呈青红两色，沙丘用暗面留黑",
+          "motion": "沙涌幅度决定折叠线密度，塔角随高度折向中心",
+          "end": "沙停后青红墙面纹路由疏变密，定格于古城顶端",
+          "control": {
+            "driver": "沙涌幅度",
+            "parameter": "折叠线密度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 300,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 445,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 153,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4474
+      ],
+      "first_ranks": [
+        305,
+        25,
+        301,
+        1,
+        15,
+        62,
+        46
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 8,
+      "rejections": 1,
+      "tokens": 28,
+      "non_top1": 14
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 47.719,
+    "designs": 7,
+    "transfer_review": {
+      "checked": 7,
+      "vetoes": 2,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 7,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 549209,
+    "eligible": 7,
+    "vetoes": 2,
+    "kept": 5,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 5,
+      "valid": 5,
+      "missing": 0,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17626.9,
+    "elapsed_seconds": 115.374
+  }
+}

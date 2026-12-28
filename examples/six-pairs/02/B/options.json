@@ -1,0 +1,332 @@
+{
+  "medium": "code2video",
+  "selected": 1,
+  "directions": [
+    {
+      "index": 1,
+      "cue": "城市",
+      "style": "米字格骨架，湖蓝短边，浅青长边，柠黄外沿，受压时米字交叉点依次点亮，线条随外力发生倾斜",
+      "design": {
+        "technique": "米字格骨架",
+        "palette": "湖蓝短边，浅青长边，柠黄外沿",
+        "principle": "受压时米字交叉点依次点亮，线条随外力发生倾斜"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "绣球团簇用湖蓝短边，坡道车影沿柠黄外缘勾勒",
+          "motion": "受力倾斜时米字交叉点依次点亮，雨滴痕迹随轮轴转慢",
+          "end": "悬停的绣球花影在柠黄外沿留下未散的交叉光点",
+          "control": {
+            "driver": "轮轴转角",
+            "parameter": "米字交叉点亮",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cue": "饭勺",
+      "style": "铁勺风版画，暗灰面，黄铜把，白亮面，赭红缝，反光边，把手短，勺头大，刮过的地方",
+      "design": {
+        "technique": "铁勺风版画",
+        "palette": "暗灰面，黄铜把，白亮面，赭红缝",
+        "principle": "反光边，把手短，勺头大，刮过的地方"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "坡道以黄铜块铺底，绣球花用赭红细线勾勒，电车涂成暗灰面并留白亮面",
+          "motion": "勺头刮过坡道时赭红花纹随刮痕断续显形，车影反光随行进断续拉长",
+          "end": "花丛边缘残留几道未及覆盖的暗灰痕，随坡道延伸渐隐",
+          "control": {
+            "driver": "车影反光长度",
+            "parameter": "反光边",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "cue": "校园一角的一幅画",
+      "style": "厚彩拓印，水绿面留一点紫，砖黄缝涂一点蓝，每转一下就把湿笔沿边向外挪一格",
+      "design": {
+        "technique": "厚彩拓印",
+        "palette": "水绿面留一点紫，砖黄缝涂一点蓝",
+        "principle": "每转一下就把湿笔沿边向外挪一格"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "电车车头顶面涂水绿，车轮中心留一点紫",
+          "motion": "每转一格把湿边向外挪，轮缘扫出蓝影",
+          "end": "积水反光处最后留一条湿润的边",
+          "control": {
+            "driver": "车轮转角",
+            "parameter": "湿边离边距离",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "cue": "气球",
+      "style": "浮泡拼贴，薄边淡青，厚边深紫，中心乳白，半径决定色阶，扁率决定内凹，挤紧时相邻薄边相接",
+      "design": {
+        "technique": "浮泡拼贴",
+        "palette": "薄边淡青，厚边深紫，中心乳白",
+        "principle": "半径决定色阶，扁率决定内凹，挤紧时相邻薄边相接"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "坡道用厚边深紫，绣球中心乳白随雨停渐亮",
+          "motion": "车轨半径由大变小，车体扁率随加速内凹更紧",
+          "end": "车轮薄边相接处留窄彩边，映出坡顶淡青色空",
+          "control": {
+            "driver": "车体扁率",
+            "parameter": "内凹",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "cue": "纸刀",
+      "style": "纸片折刃，白色刀身压黑刃线，暗面留空，受挤压时变窄，边缘沿切线翻折，侧面才显厚度",
+      "design": {
+        "technique": "纸片折刃",
+        "palette": "白色刀身压黑刃线，暗面留空",
+        "principle": "受挤压时变窄，边缘沿切线翻折，侧面才显厚度"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "绣球花用白纸留阴面，电车涂黑线作刃",
+          "motion": "坡道起伏随折痕压窄，轮缘切线翻折显厚",
+          "end": "花团压扁处露出窄刃侧，轮轴翻折处停",
+          "control": {
+            "driver": "坡道起伏",
+            "parameter": "折痕压窄",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cue": "台灯",
+      "style": "双环聚光绘，纸白，金属银，暖光黄，小环停时内层亮，大环转时只剩外框",
+      "design": {
+        "technique": "双环聚光绘",
+        "palette": "纸白，金属银，暖光黄",
+        "principle": "小环停时内层亮，大环转时只剩外框"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "绣球花团用粉白点簇，坡道铺银灰窄条",
+          "motion": "雨停时小环内层泛暖黄光，随电车上行渐隐",
+          "end": "车底银轮滚过处留窄彩边，上方小环只剩外框",
+          "control": {
+            "driver": "电车行进距离",
+            "parameter": "小环内层暖黄亮度",
+            "percent": [
+              0,
+              0,
+              33,
+              67,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "cue": "红楼梦",
+      "style": "浮彩浮雕，暗面铺紫，凸出点一点胭脂，曲率陡缓定亮边，每层只取一条短弧",
+      "design": {
+        "technique": "浮彩浮雕",
+        "palette": "暗面铺紫，凸出点一点胭脂",
+        "principle": "曲率陡缓定亮边，每层只取一条短弧"
+      },
+      "shots": [
+        {
+          "scene": "雨停了，一辆电车穿过长满绣球花的坡道。",
+          "next_scene": "",
+          "drawing": "车身用暗紫浮雕托起花团，点染短弧胭脂作光边",
+          "motion": "车轮滚转时轮缘弧度随坡道曲率陡缓起伏",
+          "end": "末节轮辐化作静止处，留半枚胭脂光点悬停",
+          "control": {
+            "driver": "车轮滚转进度",
+            "parameter": "轮缘弧度",
+            "percent": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": {
+    "adapter": "c2v",
+    "sha256": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+    "JUDGE": "qwen-9b-text",
+    "device": "cuda:0",
+    "requested_policy": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "routing": {
+      "stages": {
+        "design": {
+          "tokens": 362,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "apply": {
+          "tokens": 434,
+          "method": "standard",
+          "temperature": 0.86,
+          "top_p": 0.94,
+          "top_k": 48
+        },
+        "bind": {
+          "tokens": 215,
+          "method": "greedy"
+        }
+      }
+    },
+    "cue_sampling": {
+      "method": "top-p",
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92,
+      "uniform_weight": 0.0,
+      "first_support": [
+        4497,
+        4497,
+        4497,
+        4497,
+        4536,
+        4536,
+        4536
+      ],
+      "first_ranks": [
+        43,
+        47,
+        119,
+        211,
+        738,
+        1021,
+        276
+      ],
+      "text_tokens": 248056,
+      "tokenizer_ids": 248077,
+      "projection_rows": 248320,
+      "requested": 7,
+      "accepted": 7,
+      "attempts": 7,
+      "rejections": 0,
+      "tokens": 20,
+      "non_top1": 13
+    },
+    "cue_sha256": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+    "backbone": "Qwen3.5-9B",
+    "start_generation_s": 82.188,
+    "designs": 7,
+    "transfer_review": {
+      "checked": 7,
+      "vetoes": 0,
+      "sha256": "9ab89a4edfd4f127613e9f2278b784fb91dcc88c8f67cfc0e1289b5683c7b641",
+      "threshold": 0.515601544840939,
+      "advisory": {
+        "inspect_indices": [],
+        "checked": 7,
+        "sha256": "463ece80e8aee37109d9392a9e055312ff80d82f85fc6e4cd43eea107b9368fb",
+        "threshold": 0.6489691947908449
+      }
+    },
+    "requested": 7,
+    "seed": 534140,
+    "eligible": 7,
+    "vetoes": 0,
+    "kept": 7,
+    "rank": true,
+    "output": "plans",
+    "cue_source": "model",
+    "sampling": {
+      "rank_min": 1,
+      "rank_max": null,
+      "sampling": "weighted",
+      "temperature": 1.0,
+      "randomness": 0.0,
+      "sampling_scope": "cue",
+      "top_p": 0.92
+    },
+    "controls": {
+      "requested": 7,
+      "valid": 7,
+      "missing": 0,
+      "sha256": "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+    },
+    "peak_mib": 17629.2,
+    "elapsed_seconds": 149.026
+  }
+}

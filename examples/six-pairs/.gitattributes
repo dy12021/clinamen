@@ -1,0 +1,8 @@
+# Byte-exact inputs for source_key and the replay ledger.
+*/B/brief.json -text whitespace=cr-at-eol
+*/B/options.json -text whitespace=cr-at-eol
+*/B/selected.json -text whitespace=cr-at-eol
+*/A/*.cmd text eol=crlf
+*.webp binary
+# Authored scene scripts are replay artefacts. Keep the exact bytes used to generate each HTML player.
+*/B/scene.js -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

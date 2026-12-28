@@ -2,9 +2,19 @@
 
 **创意 = 随机 + 判断。** 给一句文案，Clinamen 先抽出一组画风和配色。创作 Agent 选出合适的方向，决定镜头与动作，编写绘制程序，再看渲染帧做调整。也可以只抽引子、要一行画风词，或把已有的风格带到新镜头。
 
-[Agent Skill](skills/clinamen/SKILL.md) · [试跑示例](#先看一段能重绘的动画) · [安装](#安装) · [API 接入](skills/clinamen/references/film-api.md) · [采样参数](#采样参数) · [Code2Video 适配器](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) · [v1 Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [v1 魔搭](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA)
+[六组同题动画](examples/six-pairs/README.md) · [Agent Skill](skills/clinamen/SKILL.md) · [试跑示例](#先看一段能重绘的动画) · [安装](#安装) · [API 接入](skills/clinamen/references/film-api.md) · [采样参数](#采样参数) · [Code2Video 适配器](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) · [v1 Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [v1 魔搭](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA)
 
 *Clinamen is a Chinese-first Agent Skill for visual ideation and code-driven animation. Try either example offline, bring your own art direction, or use the optional local 9B models. A coding agent or a host application turns the selected idea into an animation, checks real frames and exports an MP4.*
+
+## 同一句话，加个 Skill 会怎样？
+
+> 一条鲸从夜海跃起，溅出的水花变成了银河。
+
+![两条鲸从同一行文案出发。左边自由创作，右边使用 Clinamen](examples/six-pairs/01/pair.webp)
+
+左边的作者自由创作，右边的作者从 9B 给的方向里选了「疏林排刷笔绘」。留意鲸背上逐渐变密的笔束。两边各开新会话，制作工具和迭代次数可以不同。
+
+[六组动图与 12 支源码](examples/six-pairs/README.md) · [独立任务模板](examples/six-pairs/prompts.md) · [加映，给同一辆电车换三套画法](examples/six-pairs/encore/README.md)
 
 ## 先看一段能重绘的动画
 
