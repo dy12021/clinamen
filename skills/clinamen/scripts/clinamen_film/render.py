@@ -26,6 +26,8 @@ def make_player(job,spec):
     require('Replace the starter with' not in src,'先实现 scene.js 的 draw(g,f)。')
     require(not re.search(r'</script\b',src,re.I),'scene.js 内不允许 HTML 结束标签。')
     kind=read(job/'selected.json')
+    spec=dict(spec,shots=[dict(q,whole_direction=bool(s.get('frame_direction')))
+                          for q,s in zip(spec['shots'],kind['shots'],strict=True)])
     title=spec.get('title') or read(job/'brief.json')['brief'][:42]
     label=kind.get('design',{}).get('technique') or kind['style'][:32]
     packed=dump(spec).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
@@ -93,6 +95,18 @@ def delta(a,b):
     d=cv2.absdiff(a,b)
     return dict(fraction=float((np.max(d,axis=2)>=10).mean()),mean=float(d.mean()),peak=int(d.max()))
 
+def frame_change(a,b):
+    """Scale-normalized edge displacement, alongside full-color change. No aesthetic score."""
+    x,y=[cv2.resize(im,(384,256),interpolation=cv2.INTER_AREA) for im in (a,b)]
+    kernel=np.ones((3,3),np.uint8)
+    def edges(im):
+        gray=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
+        return cv2.Canny(cv2.GaussianBlur(gray,(5,5),1.1),32,84)
+    e,f=edges(x),edges(y)
+    novel=((e>0)&(cv2.dilate(f,kernel)==0))|((f>0)&(cv2.dilate(e,kernel)==0))
+    tiles=novel.reshape(4,64,6,64).mean(axis=(1,3))
+    return dict(**delta(a,b),edge_fraction=float(novel.mean()),tiles=int((tiles>=.003).sum()),total_tiles=24)
+
 def inspect_pattern(a,b,kind):
     # Isolate the actual changed pixels. Smooth shallow antialiasing cracks, ignore isolated paper fibres.
     mask=(np.max(cv2.absdiff(a,b),axis=2)>=10).astype(np.uint8)*255
@@ -151,7 +165,8 @@ def proof(pg,spec,folder,token,sample_width):
     scale=min(sample_width/w,1,1728/max(w,h))
     pg.evaluate('s=>window.clinamen.preview(s)',scale)
     labels=['original','without','low','high']
-    stories=[];tests=[];shots=[];start=0
+    stories=[];tests=[];shots=[];start=0;world=[]
+    selected=read(folder.parent/'selected.json')['shots']
     errors=[];warns=[];previous=None
     for k,q in enumerate(spec['shots']):
         tag=f'第 {k+1} 镜 '
@@ -167,6 +182,22 @@ def proof(pg,spec,folder,token,sample_width):
         assess(a,'标志层',fatal,warn)
         if a['fraction']>.94:warn.append('关掉标志层后几乎整个区域都变了。核对是否误把底图放进了标志层。')
         result=dict(shot=k,frame=anchor,signature=a,driver=info,box=p['box'])
+        result['signature_full']=delta(img,removed)
+        if selected[k].get('frame_direction'):
+            rows=[];samples=[]
+            for num in [at(.2),at(.5),at(.8)]:
+                normal_info,normal=snap(pg,num)
+                plain_info,plain=snap(pg,num,plain=True)
+                if normal_info['input']!=plain_info['input']:fatal.append('整幅对照改变了动作驱动量。')
+                change=frame_change(normal,plain)
+                samples.append(dict(frame=num,**change))
+                rows.extend([(f'{k+1:02d}  F{num}  normal',normal),(f'F{num}  plain',plain)])
+            world.append(rows)
+            result['whole_frame']=samples
+            if all(s['peak']==0 for s in samples):
+                fatal.append('整幅画法开关无差异。用 f.plain 保留同帧动作和场景，关掉主体与环境的画法。')
+            elif sum(s['tiles']>=6 and s['fraction']>=.05 for s in samples)<2:
+                warn.append('多数帧的形状变化集中在局部或只有颜色差异。对照 whole.jpg 检查大轮廓与背景。')
         low=high=img
         if c:
             lo=c['percent'].index(min(c['percent']))/4
@@ -273,6 +304,9 @@ def proof(pg,spec,folder,token,sample_width):
                 scale=scale,frames=spec['frames'],shots=shots)
     report['project_key']=project_key(folder.parent)
     report['images']={k:digest(safe_file(folder,k).read_bytes()) for k in ('frames.jpg','style.jpg')}
+    if world:
+        board(world,range(6),safe_file(folder,'whole.jpg'),244)
+        report['images']['whole.jpg']=digest(safe_file(folder,'whole.jpg').read_bytes())
     save(safe_file(folder,'checks.json'),report)
     return report
 

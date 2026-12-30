@@ -76,14 +76,28 @@ def raw_plan(plan):
         seen.add(n)
         for s in it['shots']:
             require(isinstance(s,dict) and clean_string(s.get('scene')),'每个镜头都需要 scene')
+            if 'staging' in s:
+                st=s['staging']
+                require(isinstance(st,dict) and all(clean_string(st.get(k)) for k in
+                        ('setting','composition','blocking','camera','ending')),'镜头方案须有场景、构图、调度、运镜和落幅')
+            a=s.get('frame_direction')
+            if a is not None:
+                require(isinstance(a,dict) and all(clean_string(a.get(k)) for k in
+                        ('layout','shape','color','motion','implementation')),'整幅画面指令缺少字段')
     return plan
 
 def advisory(plan):
-    return plan.get('status',{}).get('transfer_review',{}).get('advisory',{}).get('inspect_indices',[])
+    state=plan.get('status',{})
+    art=state.get('transfer_review',{}).get('advisory',{}).get('inspect_indices',[])
+    scene=[r['index'] for r in state.get('staging',{}).get('review',[])]
+    return list(dict.fromkeys([*art,*scene]))
 
 def shortlist(plan):
     return [dict(index=d['index'],style=d['style'],shots=len(d['shots']),inspect=d['index'] in advisory(plan),
-                 curves=sum(valid_curve(s.get('control')) for s in d['shots']))
+                 frames=[dict(layout=s['frame_direction']['layout'],shape=s['frame_direction']['shape'],
+                              review=s.get('frame_review',[])) for s in d['shots'] if s.get('frame_direction')],
+                 curves=sum(valid_curve(s.get('control')) for s in d['shots']),
+                 **({'staging':[s.get('staging') for s in d['shots']]} if any('staging' in s for s in d['shots']) else {}))
             for d in plan['directions']]
 
 def source_files(folder):
@@ -106,6 +120,15 @@ def scaffold(job,brief,plan,item):
         parts.append(dict(scene=s['scene'],frames=round((i+1)*total/n)-round(i*total/n),
             camera='',construction='',action=s.get('motion',''),carry=s.get('end',''),
             control=control,probe=dict(at=.55,box=[0,0,1,1],metric='difference')))
+        a=s.get('frame_direction')
+        if a:
+            parts[-1].update(camera=a['layout'],construction=a['shape']+'。'+a['implementation'])
+        if 'staging' in s:
+            st=s['staging']
+            p=parts[-1]
+            p.update(camera=st['composition']+'。'+st['camera'],carry=st['ending'],
+                     action='。'.join(filter(None,(st['blocking'],p['action']))),
+                     construction='。'.join(filter(None,(st['setting'],p['construction']))))
     return dict(format=FORMAT,source=source_key(job),width=brief['width'],height=brief['height'],fps=brief['fps'],frames=total,
         look=dict(palette={},surface='',signature='',avoid=[]),shots=parts)
 
@@ -168,7 +191,7 @@ def start(folder,brief,*,beats=None,plan=None,provided_style=None,choice=None,se
     length=round((seconds or max(6,5*n))*fps)
     require(length>=2*n,'片长太短，每镜至少两帧。')
     doc=dict(brief=brief,origin=origin,frames=length,width=width,height=height,fps=fps,
-             settings=options,automatic_duration=seconds is None)
+             settings=options,automatic_duration=seconds is None,lock_staged_controls=True)
     save(job/'brief.json',doc)
     save(job/'options.json',opt)
     return choose(job,choice)
@@ -192,7 +215,7 @@ def load_job(folder,spec=None):
     require(pick in raw_plan(options)['directions'],'选中方向必须来自原始候选。')
     require(spec['frames']==brief['frames'] or brief['automatic_duration'],'总帧数须符合指定片长。')
     require(all(type(spec[k])==int and spec[k]==brief[k] for k in ('width','height','fps')),'画幅或帧率偏离任务设置。')
-    validate(spec,pick)
+    validate(spec,pick,lock_staged_controls=brief.get('lock_staged_controls',False))
     return spec
 
 def keep_checks(previous, candidate):
@@ -211,7 +234,7 @@ def keep_checks(previous, candidate):
         require(isinstance(revised,list) and all(event in revised for event in original),
                 '不能在返修中删除或改写已确认的剧情检查。请先由创作端复核。')
 
-def validate(spec,pick):
+def validate(spec,pick,*,lock_staged_controls=False):
     require(spec.get('format')==FORMAT,'无法识别的 film.json 版本。')
     look=spec.get('look') or {}
     require(isinstance(look,dict),'look 必须为对象。')
@@ -229,6 +252,11 @@ def validate(spec,pick):
         ok(type(p.get('frames'))==int and p['frames']>=2,'至少两帧')
         ok(all(clean_string(p.get(k)) for k in ['camera','action','construction','carry']),'补齐 camera、action、construction、carry')
         c=p.get('control')
+        locked=lock_staged_controls and 'staging' in s and valid_curve(s.get('control'))
+        if locked:
+            ok(isinstance(c,dict) and c.get('origin')=='clinamen' and
+               all(c.get(k)==s['control'][k] for k in ('driver','parameter','percent')),
+               '已锁定分镜的原始控制量。请保留 driver、parameter、percent 及来源。')
         if c is not None:
             ok(valid_curve(c),'控制量需要不同的名称、0 至 100 的五点整数强度和可见变化。')
             if c.get('origin')=='clinamen':

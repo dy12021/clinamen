@@ -58,3 +58,15 @@ if out["controls"][0] is not None:
 - 生成与渲染可使用不同 Python。设置 `CLINAMEN_PYTHON` 选择推理解释器，`CLINAMEN_DEVICE` 选择显卡，`CLINAMEN_C2V_TIMEOUT` 以秒调整模型进程超时。GPU 测试使用单张 20 GB 卡，避免同时加载其他大模型。
 - 运行 `python -m unittest discover -s tests` 可离线检查接口。运行 [两个示例](examples/render.py) 额外验证真实浏览器像素和编码。图案数量和贴合检查只适合轮廓可测的画面。遮挡、相连的图案和低对比度需要看图复查。
 - 使用外部编程模型时先看[调用说明](skills/clinamen/references/film-api.md)。模型回复可以用 `stage` 暂存。不要把陌生脚本当成已审查代码，离线浏览器本身也不能提供完整的隔离。
+
+## v2.0.1：已选方案的执行与整幅对照
+
+本次是制作流程更新，继续使用 v2.0.0 已发布的 art/bind 权重，不新增任何模型权重。导入的选定方案若带有 `staging`（场景、构图、调度、运镜、落幅）或 `frame_direction`（整幅造型、光色等），会保留在分镜、绘制与批评环节；新工程的有效 staged 控制曲线不能被悄悄移除或改名。原有无 staging 工程保持兼容。具体实现仍需作者审阅，不能仅靠像素差判断美术质量。
+
+若导入方案包含 `frame_direction`，绘制代码需实现 `f.plain` 同帧基础画面分支。proof 会对进度 20%、50%、80% 的正常和基础画面检查驱动量是否一致、像素差及边缘位移，并保存 `review/whole.jpg`。无可见差异会判失败，局部变化过于集中则给出警告。此版本不提供自动抽取 staging 或 whole-frame 的新模型适配器；可以导入已有方案进行离线制作和验收。
+
+实际浏览器正反例的复测命令（安装 film 渲染依赖后，无需模型）：
+
+~~~sh
+python examples/check_imported_frame.py
+~~~

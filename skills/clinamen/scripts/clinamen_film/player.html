@@ -17,7 +17,7 @@ button:focus-visible,select:focus-visible{outline-color:var(--hot)}#time,#meter{
 <header><b>@@TITLE@@</b><span>CLINAMEN　/　@@LOOK@@</span></header>
 <canvas id="screen" aria-label="动画预览"></canvas>
 <nav><button id="play">播放</button><input id="seek" type="range" aria-label="逐帧查看" min="0" value="0" step="1"><span id="time"></span>
-<select id="view" aria-label="对照方式"><option value="normal">正常画面</option><option value="muted">关闭标志画法</option><option value="low">绘制量最小</option><option value="high">绘制量最大</option><option value="mask" id="outline" hidden>承载面范围</option><option value="bare" id="removeMarks" hidden>仅看承载面</option></select>
+<select id="view" aria-label="对照方式"><option value="normal">正常画面</option><option value="plain" id="whole" hidden>关闭整幅画法</option><option value="muted">关闭标志画法</option><option value="low">绘制量最小</option><option value="high">绘制量最大</option><option value="mask" id="outline" hidden>承载面范围</option><option value="bare" id="removeMarks" hidden>仅看承载面</option></select>
 <button id="full">全屏</button></nav>
 <footer><span id="cue"></span><span id="meter"></span></footer></main>
 <script>window.filmSpec=@@SPEC@@;</script>

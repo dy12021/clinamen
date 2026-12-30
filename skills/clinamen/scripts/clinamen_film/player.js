@@ -15,7 +15,7 @@
     const targets=new Path2D();
     const f=Object.freeze({frame,shot,local,t,seconds:local/S.fps,u:local/(q.frames-1),progress:frame/(S.frames-1),
       fps:S.fps,w:S.width,h:S.height,P:S.look.palette,q,memo,
-      omitMarks:!!opt.omitMarks,
+      omitMarks:!!opt.omitMarks,plain:!!opt.plain,
       bind(x){
         if(!c)throw Error('This shot has no declared control');
         if(!Number.isFinite(x)||x<-.000001||x>1.000001)throw Error('bind expects a normalized, finite driver, got '+x);
@@ -60,7 +60,9 @@
     const q=S.shots[idx];
     el('outline').hidden=!q.probe.contained;el('removeMarks').hidden=!q.sheet;
     if((mode==='mask'&&!q.probe.contained)||(mode==='bare'&&!q.sheet))mode=el('view').value='normal';
-    const opt={mute:mode==='muted',target:mode==='mask',omitMarks:mode==='bare'};
+    el('whole').hidden=!q.whole_direction;
+    if(mode==='plain'&&!q.whole_direction)mode=el('view').value='normal';
+    const opt={mute:mode==='muted',target:mode==='mask',omitMarks:mode==='bare',plain:mode==='plain'};
     if(c&&(mode==='low'||mode==='high'))opt.force=c.percent.indexOf((mode==='low'?Math.min:Math.max)(...c.percent))/4;
     const info=render(frame,opt);seeker.value=frame;
     el('time').textContent=clock(Math.floor(frame/S.fps))+' / '+clock(Math.ceil(S.frames/S.fps));

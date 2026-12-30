@@ -7,3 +7,5 @@
 
 每个原镜头必须有一项，顺序和长度由宿主保留。已有曲线的镜头只填 control.range 和 control.unit。曲线由宿主插值，低到高的实际范围要能直接用于绘制，不要把绘制属性当成时间。没有原曲线时，自定控制另填 driver、parameter、percent 五个 0 到 100 的整数、origin 为 agent、reason，或用 control 为 null 并补 unbound。probe.box 是要试画的主体局部左、上、宽、高占比。检查时刻和坐标在 0 到 1 之间。其他字段无需返回。
 probe.metric 必须逐字填写 "difference"，不可翻译。control.unit 是绘制属性的单位，例如属性为明度且 range 为 [0,1] 时填写 "明度比例"。construction 用画布内实际像素和弧度，避免混淆归一化数值、角度、弧度和物理长度。在自身位置安排主体，预留边缘，几何值必须和 action 一致。
+
+若该镜有 frame_direction，逐项核对构图、造型、色层、动势和实现。把主体与环境共用的形状、前中后遮挡次序和具体参数写进 construction，把位置、占幅、移动路线和留空写进 camera。在 look 中明确主色、强调色各自的面积与位置。用原文校正模型建议中不合理的因果、颜色和数量。

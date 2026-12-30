@@ -46,6 +46,12 @@ function draw(g,f){
     return clamp(curvature*span/6.9)
   }
   const value=f.bind(wave?bend():openness);
+  if(f.plain){
+    g.fillStyle=P.ground;g.fillRect(0,0,W,H);
+    g.fillStyle=P.front;g.fill(pose.shape);
+    g.strokeStyle=P.edge;g.lineWidth=2*k;g.stroke(pose.shape);
+    return;
+  }
   const depth=p.effect==='depth'?value*k:5.7*k;
   const width=p.effect==='width'?value*k:1.9*k;
   const valueLight=p.effect==='light'?value:(wave?.95:openness);
