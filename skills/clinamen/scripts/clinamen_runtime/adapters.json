@@ -1,0 +1,482 @@
+{
+  "version": "3.0.0",
+  "repo": "dy12021/Clinamen-9B-LoRA",
+  "adapters": {
+    "art": {
+      "path": "adapters/art",
+      "group": "video",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-art1",
+      "usage": "分镜画法、动作与交接",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-code2video-2d",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-art1-tail": {
+      "path": "archive/code2video-art1-tail",
+      "group": "archive",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-art1-tail",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 3,
+      "template": "clinamen-code2video-2d",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "c13fe670901572c51b05dfe8fd9721756d81da36383ce6921d9a0bd3a301d4ec"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-bind1": {
+      "path": "archive/code2video-bind1",
+      "group": "archive",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-bind1",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-code2video-bind-1",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "499327bc5e7981a5fb0ab87362181b8c17b3317300a2b28df8e747a0f07383ea"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "bind": {
+      "path": "adapters/bind",
+      "group": "video",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-bind2",
+      "usage": "将一个动作关联到画面变化曲线",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-code2video-bind-1",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "63b2ea00eff5f6fa640881a349941fed5679a6d16f43fc8386198e6d7058e126"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-crossed-base": {
+      "path": "archive/code2video-crossed-base",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "code2video-crossed-base",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-code2video-2b",
+      "parent": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "9808f3e77b1b7aa2a341d474266ece21ea3e3cdec0da85cbae796df0840768dc"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "code2video-crossed-base-tail": {
+      "path": "archive/code2video-crossed-base-tail",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "code2video-crossed-base-tail",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 3,
+      "template": "clinamen-code2video-2b",
+      "parent": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "b03f214f9d0e93b5fca24898625f0e9c1cb24e9204ba2fd1d1de1bb63c332f8b"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "code2video-crossed-chat": {
+      "path": "archive/code2video-crossed-chat",
+      "group": "archive",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-crossed-chat",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-code2video-2c",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "11f9cc0d5ca7f57a0780ed6133719d4c8119e485451a2c92174dc22a7681c735"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-crossed-chat-tail": {
+      "path": "archive/code2video-crossed-chat-tail",
+      "group": "archive",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-crossed-chat-tail",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 3,
+      "template": "clinamen-code2video-2c",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "83aab0f70fe6667103424529c46c6edecaf23d9773117abc4ee4c359b328f4b4"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-frame1": {
+      "path": "archive/code2video-frame1",
+      "group": "archive",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-frame1",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-frame-1",
+      "parent": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "79cd32f9034ae84e98fbf8650ab086f769afa233b6986905a2836e24b6f5c10d"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "frame": {
+      "path": "adapters/frame",
+      "group": "video",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "code2video-frame2",
+      "usage": "整幅画面美术指导",
+      "rank": 8,
+      "epoch": 3,
+      "template": "clinamen-frame-1",
+      "parent": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "e5ca2cfd126c84cabf8f68138e10a416c7f09f5e2120c58f0441c25a4054ab87"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "code2video-pilot": {
+      "path": "archive/code2video-pilot",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "code2video-pilot",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 1,
+      "template": "clinamen-code2video-2",
+      "parent": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "01615f2ba51373dd97b8de0976ffdda5fba73c037cff551b05e060f9f27f3003"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "code2video-pilot-tail": {
+      "path": "archive/code2video-pilot-tail",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "code2video-pilot-tail",
+      "usage": "历史对照，保留训练导出轮次",
+      "rank": 8,
+      "epoch": 4,
+      "template": "clinamen-code2video-2",
+      "parent": "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "8640f6e0ea74c56d6a08a234ab0f487b428ff1d204a2c9f8b0d0a01ac6aff2bf"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "adapter": {
+      "path": ".",
+      "group": "cue",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "dual-v1",
+      "usage": "全词表引子、创意与画风词",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-v1",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "smoke-resume": {
+      "path": "archive/smoke-resume",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "smoke-resume",
+      "usage": "工程冒烟测试",
+      "rank": 8,
+      "epoch": 7,
+      "template": "clinamen-v1",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "f21640ae10ec2443f1c565b545d4af18358a514fb46071be6b52c231f1bf91bb"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "smoke01": {
+      "path": "archive/smoke01",
+      "group": "archive",
+      "base": "unsloth/Qwen3.5-9B-Base",
+      "format": "peft",
+      "source": "smoke01",
+      "usage": "工程冒烟测试",
+      "rank": 8,
+      "epoch": 3,
+      "template": "clinamen-v1",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "72d59e472360d4ec933835e6bdd87cf07763df603481125aee850a4f705365cb"
+        ],
+        "adapter_config.json": [
+          1147,
+          "426d1da1bfd3d62fe9074758c0c7441f254e58cec289709abc553844ee006eef"
+        ]
+      }
+    },
+    "prompt": {
+      "path": "adapters/prompt",
+      "group": "vibe",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "pilot01-prompt",
+      "usage": "视频、交互开发、代码动画执行提示",
+      "rank": 8,
+      "epoch": 4,
+      "template": "clinamen-vibe-pilot-01",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "b1997d1793989ff548240f7454deaaf289c1b139d290bf20e8fac28e9a392ce9"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "review": {
+      "path": "adapters/review",
+      "group": "vibe",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "pilot01-review",
+      "usage": "交换顺序复核文字方案",
+      "rank": 8,
+      "epoch": 2,
+      "template": "clinamen-vibe-pilot-01",
+      "parent": null,
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "300c9654400bab894928016713dbde31afb0452f9b86d54e04d36a888daf732c"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "impression02": {
+      "path": "adapters/impression02",
+      "group": "video",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "impression02",
+      "usage": "分两步提炼触感、节奏和光色",
+      "rank": 8,
+      "epoch": 1,
+      "template": "clinamen-impression-02",
+      "parent": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "9839bfac0a9d26122c99f435f4bc6f099a0728836eadb88f1170487732b0d3f9"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "structure01": {
+      "path": "adapters/structure01",
+      "group": "legacy",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "peft",
+      "source": "structure01",
+      "usage": "第一轮结构分化",
+      "rank": 8,
+      "epoch": 1,
+      "template": "clinamen-structure-01",
+      "parent": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c",
+      "files": {
+        "adapter_model.safetensors": [
+          18164648,
+          "f3ff55335951181360beff1ada3e0b2b1b5f072b022cc47d6a6663ff2f5c896c"
+        ],
+        "adapter_config.json": [
+          1139,
+          "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+        ]
+      }
+    },
+    "eye01": {
+      "path": "visual/eye01",
+      "group": "legacy",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "clinamen-vision",
+      "usage": "首轮视觉偏好头",
+      "rank": 8,
+      "files": {
+        "lora.safetensors": [
+          295152,
+          "a08dae06e0b3ff5e260c808449da50085bf9742ea4160cec7d3f4c9179216db1"
+        ],
+        "head.json": [
+          209,
+          "847cb35a721a4d0da5d67f3bf054717b5848247859288b782585391d1fe5f335"
+        ]
+      }
+    },
+    "eye02": {
+      "path": "visual/eye02",
+      "group": "vision",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "clinamen-vision",
+      "usage": "默认视觉偏好与风格查重",
+      "rank": 4,
+      "files": {
+        "weights.safetensors": [
+          2266160,
+          "5df3248c1a9c7ea13cb1047e24f05efe138f7ab1d4c6d50a34043fdb7708dd98"
+        ],
+        "center.safetensors": [
+          25736,
+          "c30392416c4b69d2060aa3bcf9bbb79b53a8ebf773bbe6a053f5e0d714152aa0"
+        ],
+        "head.json": [
+          207,
+          "f094ef2c16d4d6084cf1a63785c7c78796cb00b6bdb0e0b441ad7752ea8508c3"
+        ]
+      }
+    },
+    "eye02-r8": {
+      "path": "visual/eye02-r8",
+      "group": "legacy",
+      "base": "Qwen/Qwen3.5-9B",
+      "format": "clinamen-vision",
+      "usage": "同数据重训的视觉对照",
+      "rank": 8,
+      "files": {
+        "expanded-rank8.safetensors": [
+          295152,
+          "f65c585f102561d13a90d6c4e632ea4e8e52b16b10c8a3859b8e724363c43ae5"
+        ],
+        "head.json": [
+          212,
+          "bd9f1496fee53fca14ddacf2332e71e43471fb08b6e72b1aaab82a548d141eb2"
+        ]
+      }
+    }
+  }
+}

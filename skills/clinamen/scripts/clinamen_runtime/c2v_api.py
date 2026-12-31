@@ -14,7 +14,14 @@ def checked(value,n,label,optional=False):
     return v
 
 def request(topic,n=3,seed=None,*,style='',avoid='',cue=None,shots=None,next_scene='',rank=True,
-            judge_mode='auto',adapter=None,policy=None,controls=False):
+            judge_mode='auto',adapter=None,policy=None,controls=False,frame_mode='auto',staging=False,abstraction='auto'):
+    if abstraction not in ('auto','original','impression02','structure01'):
+        raise ValueError('Unknown abstraction')
+
+    if type(staging)!=bool or staging and adapter=='c2v-base':
+        raise ValueError('staging must be a bool and requires the c2v instruction backend when enabled')
+    if frame_mode not in ('auto','off','required'):raise ValueError('Unknown frame_mode')
+    if adapter=='c2v-base' and frame_mode=='required':raise ValueError('Whole-shot direction requires c2v')
     if type(n)!=int or not 1<=n<=12:raise ValueError('n must be 1..12')
     if seed is not None and type(seed)!=int:raise ValueError('seed must be an integer')
     if type(rank)!=bool or type(controls)!=bool:raise ValueError('rank and controls must be bool')
@@ -38,7 +45,7 @@ def request(topic,n=3,seed=None,*,style='',avoid='',cue=None,shots=None,next_sce
             raise ValueError('No automatic cue in this request. Use --sampling-scope output or all.')
         actual['sampling_scope']='output'
     return dict(scenes=scenes,next_scene=nxt,style=style,cue=cue,avoid=avoid,
-        n=n,controls=controls,seed=secrets.randbits(48) if seed is None else seed,
+        n=n,controls=controls,abstraction=abstraction,frame_mode=frame_mode,staging=staging,seed=secrets.randbits(48) if seed is None else seed,
         adapter=adapter or 'c2v',rank=rank,judge=judge_mode,requested_policy=requested,policy=actual)
 
 def run(*args,trace=None,**kw):
@@ -79,7 +86,7 @@ def execute(payload,trace=None):
     if path and path.exists():raise FileExistsError(str(path))
     if path:path.parent.mkdir(parents=True,exist_ok=True)
     python=interpreter()
-    timeout=float(os.getenv('CLINAMEN_C2V_TIMEOUT',240+45*len(payload['scenes'])*((payload['n']+3)//4)))
+    timeout=float(os.getenv('CLINAMEN_C2V_TIMEOUT',480+180*len(payload['scenes'])*((payload['n']+3)//4)))
     started=time.monotonic()
     child=subprocess.run([python,'-B','-X','utf8','-m','clinamen_runtime.c2v_worker'],cwd=SCRIPTS,
         input=json.dumps(payload).encode(),capture_output=True,timeout=timeout,
@@ -93,4 +100,9 @@ def execute(payload,trace=None):
         with path.open('x',encoding='utf8') as f:
             json.dump(dict(request=payload,**result),f,indent=2,ensure_ascii=False,allow_nan=False)
     result.pop('_trace',None)
+    if result['status'].get('abstraction')=='impression02':
+        for row in result['directions']:
+            row.pop('cue',None)
+            row.pop('staging_cue',None)
+        result['status']['art_cue_visibility']='trace-only'
     return result

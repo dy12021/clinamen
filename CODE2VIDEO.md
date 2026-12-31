@@ -1,5 +1,14 @@
 # Code2Video 的模型和验证
 
+## 3.0 的生成顺序
+
+完整安装命令和 Python 示例在[使用指南](USAGE.md)。先用 v1 从词表抽引子，impression02 将引子变成感受，再独立写出技法、色彩与动作原则。art 负责把这些规则分派到各镜头，bind 按需提供控制曲线。`--staging` 允许再抽空间关系并生成表演和机位。frame 结合分镜给出整幅画法。渲染后，`review_renders` 可单独比较成片。
+
+选择 `--abstraction original --frame-mode off` 可以回到早期 art 的画风设计路径。下面的发布记录和测量针对 2.x，v3 安装器已改从 Hugging Face 或魔搭下载所有适配器。
+
+## 2.x 的模型与实验记录
+
+
 ## 两个底模各做什么
 
 1. 默认由 Qwen3.5-9B-Base 和 Clinamen v1 LoRA 在有效文本词表中按模型分数抽取引子。不指定题材范围。提词完成后检查与原文的碰撞、重复和禁用项，释放这个底模。

@@ -138,7 +138,8 @@ def run(topic, n, seed=None, *, mode="idea", style="", avoid="",
         no_judge=False, judge_mode="auto", randomness=0.0, cue=None, transfer=None,
         rank=True, strength=0.65, trace=None, cue_source=None, adapter=None,
         rank_min=1, rank_max=None, sampling="weighted", temperature=1.0, top_p=1.0, sampling_scope="cue",
-        shots=None, next_scene="", controls=False):
+        shots=None, next_scene="", controls=False,
+        staging=False, frame_mode="auto", abstraction="auto"):
     """Generate with an isolated local worker and optional text judge."""
     started = perf_counter()
     if mode == "code2video" or mode in ("coding2video", "video") and adapter == "c2v":
@@ -150,9 +151,10 @@ def run(topic, n, seed=None, *, mode="idea", style="", avoid="",
                                 sampling_scope=sampling_scope)
         return video_run(topic, n, seed, style=style, avoid=avoid, cue=cue, adapter=adapter,
                          shots=shots, controls=controls, next_scene=next_scene, rank=rank,
+                         staging=staging, frame_mode=frame_mode, abstraction=abstraction,
                          judge_mode="off" if no_judge else judge_mode, trace=trace, policy=policy)
-    if shots is not None or next_scene or controls:
-        raise ValueError("--shot, --next-scene and --controls require --medium code2video")
+    if shots is not None or next_scene or controls or staging or frame_mode!="auto" or abstraction!="auto":
+        raise ValueError("Shot, staging, abstraction, frame and control flags require --medium code2video")
     mode = "coding2video" if mode == "video" else mode
     visual = mode != "idea"
     if not isinstance(topic, str) or not topic.strip() or mode not in ("idea", "image", "coding2video"):
@@ -296,6 +298,9 @@ def main():
     parser.add_argument("--medium", choices=["idea", "image", "video", "coding2video", "code2video"], default="idea")
     parser.add_argument("--shot", action="append", dest="shots", help="append a scene to the Code2Video shot list")
     parser.add_argument("--next-scene", default="", help="transition target after the final shot")
+    parser.add_argument("--staging", action="store_true", help="draw a separate spatial cue for setting, blocking and camera")
+    parser.add_argument("--frame-mode", choices=["auto","required","off"], default="auto")
+    parser.add_argument("--abstraction", choices=["auto","impression02","structure01","original"], default="auto")
     parser.add_argument("--controls", action="store_true", help="request one drawing control per shot")
     parser.add_argument("--style", default="")
     parser.add_argument("--avoid", default="")
@@ -339,6 +344,7 @@ def main():
                      strength=0.65 if args.memory_strength is None else args.memory_strength,
                      cue_source=args.cue_source, adapter=args.adapter,
                      shots=args.shots, next_scene=args.next_scene, controls=args.controls,
+                     staging=args.staging, frame_mode=args.frame_mode, abstraction=args.abstraction,
                      rank_min=args.rank_min, rank_max=args.rank_max, sampling=args.sampling,
                      temperature=args.temperature, top_p=args.top_p, sampling_scope=args.sampling_scope)
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:

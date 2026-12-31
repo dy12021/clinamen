@@ -200,6 +200,7 @@ class Runtime(unittest.TestCase):
         self.assertEqual(run.call_args.kwargs["cwd"], ROOT / "scripts")
 
     def test_paths(self):
+        os.environ.pop("CLINAMEN_MODELS", None)
         for k in ("CLINAMEN_BASE", "CLINAMEN_ADAPTER", "CLINAMEN_DEVICE", "CLINAMEN_JUDGE_BASE"):
             del os.environ[k]
         for key in ("base", "adapter", "judge"):

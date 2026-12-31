@@ -7,14 +7,21 @@ import sys
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 MODELS = SCRIPTS.parent / "models"
+MANIFEST = json.loads(Path(__file__).with_name("adapters.json").read_text("utf-8"))
+CATALOG = MANIFEST["adapters"]
 ADAPTER_SHA256 = "de6086b626189e9d48a11d8e285ba21ffcaba7f319425ec974b3aba849282192"
 TEMPLATE_SHA256 = "1157a50c86745f51ecc16545426445c1dfbefe6abc0b0422bfad4f80c81c0407"
 
 
 def model_dir(role):
+    root = Path(os.getenv("CLINAMEN_MODELS") or MODELS)
+    if role not in {"base", "judge", "adapter", "art", "bind"}:
+        if role not in CATALOG:
+            raise ValueError("Unknown Clinamen role")
+        return Path(os.getenv("CLINAMEN_" + role.upper().replace("-", "_")) or root / role).expanduser().resolve()
     env = {"base": "CLINAMEN_BASE", "adapter": "CLINAMEN_ADAPTER", "judge": "CLINAMEN_JUDGE_BASE",
            "art": "CLINAMEN_ART", "bind": "CLINAMEN_BIND"}[role]
-    return Path(os.getenv(env) or MODELS / role).expanduser().resolve()
+    return Path(os.getenv(env) or root / role).expanduser().resolve()
 
 
 def device():
@@ -41,3 +48,15 @@ def verify_adapter(adapter):
     if (any(cfg.get(k) != v for k, v in expected.items()) or cfg.get("use_rslora")
             or cfg.get("use_dora") or cfg.get("rank_pattern") or cfg.get("alpha_pattern")):
         raise ValueError("Unexpected Clinamen v1 LoRA configuration")
+
+
+def check_role(role):
+    """Check both the adapter configuration and the immutable tensor bytes."""
+    folder = model_dir(role)
+    for name, (size, expected) in CATALOG[role]["files"].items():
+        path = folder / name
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing {path}. Install the {role} adapter with fetch_models.py.")
+        if path.stat().st_size != size or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Invalid {role} file: {name}")
+    return folder

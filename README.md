@@ -1,10 +1,41 @@
-# Clinamen
+# Clinamen 3.0
 
-**创意 = 随机 + 判断。** 给一句文案，Clinamen 先抽出一组画风和配色。创作 Agent 选出合适的方向，决定镜头与动作，编写绘制程序，再看渲染帧做调整。也可以只抽引子、要一行画风词，或把已有的风格带到新镜头。
+**创意 = 随机 + 判断。** 你说“电车驶过街道”，Clinamen 先试几种画法，也能给出场景、构图和运镜。编程 Agent 按选中的方案做出作品。拿到两段成片后，还能让视觉头直接读帧，看看哪些方案太像、哪版值得优先看。
 
-[六组同题动画](examples/six-pairs/README.md) · [Agent Skill](skills/clinamen/SKILL.md) · [试跑示例](#先看一段能重绘的动画) · [安装](#安装) · [API 接入](skills/clinamen/references/film-api.md) · [采样参数](#采样参数) · [Code2Video 适配器](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) · [v1 Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [v1 魔搭](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA)
+[安装](#安装) · [使用指南](USAGE.md) · [Agent Skill](skills/clinamen/SKILL.md) · [Hugging Face](https://huggingface.co/dy12021/Clinamen-9B-LoRA) · [魔搭](https://modelscope.cn/models/dy12021/Clinamen-9B-LoRA) · [版本与下载](https://github.com/dy12021/clinamen/releases) · [六组同题动画](examples/six-pairs/README.md)
 
-*Clinamen is a Chinese-first Agent Skill for visual ideation and code-driven animation. Try either example offline, bring your own art direction, or use the optional local 9B models. A coding agent or a host application turns the selected idea into an animation, checks real frames and exports an MP4.*
+![同一个 C，在绒点弹跳和浮丝曲面两种笔法下的渲染结果](examples/studio/letter.png)
+
+同一个字母 C。左边从“小狗”里提炼短绒的弹性，右边从“鸭子”里提炼水面浮丝与反光。画面主体始终是 C。[看两段实录与复现步骤](examples/studio/README.md)
+
+## 一句话可以从哪里开始
+
+| 想做的事 | 给 Agent 的一句话 | Clinamen 提供什么 |
+|---|---|---|
+| 构思 | 等车时能玩点什么？ | 从模型词表抽引子，提出可尝试的点子 |
+| 插画、海报 | 画一张海边电车海报 | 颜色、质感和落笔方式 |
+| Vibe Coding | 做个能点站名看下一班车的网页 | 界面、交互和验收建议。[体验离线网页](examples/studio/README.md#汐湾电车) |
+| Vibe Video | 介绍一家做翻面计时器的公司 | 从文案到画风、场景、构图、调度、运镜和落幅 |
+| 代码动画、小游戏 | 做个横版打怪闯关小游戏 | 把画法落到角色、环境、动作反馈，交给 Agent 实现并回放 |
+| 选稿 | 这几版成片看起来像不像？ | 比较实际像素与轮廓，给出同题相对排序和相似候选 |
+
+## 3.0 快速开始
+
+完成[环境安装](#安装)后，在 `skills/clinamen` 目录执行。使用魔搭可把 `hf` 换成 `ms`。
+
+~~~sh
+python scripts/fetch_models.py --source hf --studio
+python scripts/keywords.py --medium code2video --topic "电车驶过街道" --staging --controls -n 2
+python scripts/vibe.py --domain coding --topic "做个横版闯关游戏" --out game-ideas -n 3
+~~~
+
+只想试界面或看看已有作品，可以直接打开[离线示例](examples/studio/README.md)，无需下载 9B 底模。只想找创意，使用 `python scripts/fetch_models.py --source hf`。
+
+**升级说明**　v1 的全词表引子仍然保留。现在 `impression02` 分开做感受提炼和画风设计，`frame` 指导整幅画面，`eye02` 看渲染结果。`--studio` 安装日常所需的八份任务权重。两家社区共收录 19 份文本 LoRA 和 3 份视觉偏好头，含历史对照和工程测试。见[完整清单](skills/clinamen/scripts/clinamen_runtime/adapters.json)。
+
+**效果边界**　视觉头用 14,215 对比较训练。按文案等权计算，新文案组和场景留出组的偏好方向一致率分别为 68.75% 和 70.20%，各只有 17 条独立文案。读帧不能替代检查游戏是否好玩、动作是否自然或整片叙事是否连贯。[训练和选稿说明](USAGE.md#评测与数据来源)
+
+*Clinamen is a Chinese-first Agent Skill for creative ideation, visual direction, interactive prototypes and code-driven video. An agent implements the chosen design. The visual ranker compares rendered candidates for the same brief. See the [model collection](https://huggingface.co/dy12021/Clinamen-9B-LoRA) for model-specific installation and provenance.*
 
 ## 同一句话，加个 Skill 会怎样？
 
@@ -61,7 +92,7 @@ python scripts/keywords.py --medium code2video --topic "荷叶被雨滴压低" -
 
 `start` 建立工程。创作 Agent 读 HANDOFF.md、完成 film.json 和 scene.js、检查实际画面并交片。仅用消息模型时，宿主需负责运行、审阅和渲染。默认不会上传素材。收到的代码在暂存阶段不执行，请审阅后再在隔离环境运行。图案数量、运动和像素位置可以测量，画面是否好看、动作是否讲清楚仍需看成片。[完整制作步骤](skills/clinamen/references/film.md) · [模型和限制](CODE2VIDEO.md)
 
-## 让 Clinamen 给自己的宣传片选画风
+## 早期实测 · 让 Clinamen 给自己的宣传片选画风
 
 这次调用只给出影片的用途和需要介绍的内容，没写颜色、媒介或画面主体。
 
@@ -86,7 +117,7 @@ python scripts/keywords.py --medium code2video --topic "荷叶被雨滴压低" -
 
 ![青蓝与米黄的圆面通过旋转从左右分区变成上下分区](examples/direction.svg)
 
-## 微调的实际效果
+## 早期实测 · v1 微调效果
 
 在固定引子的动画画风词测试中，底模有 **64/100** 次满足首行格式和字面限制，v1 为 **88/100** 次。检查要求给出 5 至 9 个以中文逗号分隔、无需清洗的词组，避开禁词，不直接带入题外引子。两组都用 20 道留出题，每题 5 个种子，采用相同的旧版解码设置，关闭排序和裁判。这个测试早于当前的全词表提词流程，未评价创意质量或人的偏好。详见[模型卡](https://huggingface.co/dy12021/Clinamen-9B-LoRA)。
 
@@ -106,6 +137,8 @@ $skill-installer 请安装 https://github.com/dy12021/clinamen/tree/main/skills/
 npx skills add dy12021/clinamen --skill clinamen
 ~~~
 
+**直接下载**　[Skill 安装包](https://github.com/dy12021/clinamen/releases/download/v3.0.0/Clinamen-Skill-v3.0.0.zip) · [SHA-256](https://github.com/dy12021/clinamen/releases/download/v3.0.0/Clinamen-Skill-v3.0.0.zip.sha256)。解压后进入含有 `SKILL.md` 的 `clinamen` 文件夹。ZIP 内附使用指南，权重单独下载。
+
 **只用命令行或 Python** 也可以直接克隆仓库。
 
 ~~~sh
@@ -119,7 +152,7 @@ cd clinamen/skills/clinamen
 
 - 已验证的环境为 Windows、Python 3.11、PyTorch 2.11.0 + CUDA 12.8、Transformers 5.15.0、PEFT 0.19.1。完整版本见 [requirements.txt](skills/clinamen/requirements.txt)。
 - 默认以 BF16 在一张 NVIDIA GPU 上运行。RTX 3080 20 GB 实测可用，建议预留一张至少 20 GB、支持 BF16 且有足够空闲显存的卡。多张卡的显存不会自动相加。
-- 生成所需的底模文件约 18.84 GB，适配器约 18.17 MB。模型目录建议预留至少 22 GB，Python 环境和可选裁判另计。
+- 基础模式的底模文件约 18.84 GB，v1 适配器约 18.17 MB。基础模式建议预留至少 22 GB，`--studio` 含两个底模，建议预留 45 GB。Python 环境的磁盘用量另计。
 
 在已激活的 Python 3.11 虚拟环境中执行。下例使用 CUDA 12.8 版 PyTorch。其他环境可参照 [PyTorch 安装说明](https://pytorch.org/get-started/previous-versions/)选择对应构建。
 
@@ -149,17 +182,16 @@ python scripts/keywords.py --topic "怎样让新同学敢于提问" --top-p 0.9 
 
 `--check` 只做离线校验。已有底模时，设置 `CLINAMEN_BASE` 后可加 `--adapter-only` 只下载适配器。已有适配器也可用 `--base-only`。默认位置为 `models/base` 与 `models/adapter`。普通推理仅访问本地模型。
 
-### 4. 可选的 Code2Video 模型
+### 4. 选择新版工作流
 
-在技能目录执行一次。该命令包含前面的 v1 文件，已有相同文件时只做哈希校验。安装完整的两个文本底模和三个适配器约需 38.3 GB 磁盘空间，另请预留 Python 环境空间。两个底模依次使用。
+以下命令择一执行。`--code2video` 包括 v1、art、bind、frame 和 impression02。`--studio` 再加入 Vibe 提示、双向文字比较与像素选稿。两者都需要两个 9B 底模，先后加载。已安装 v1 或 2.0 时，保留旧文件并运行新版安装器即可补齐缺项。
 
 ~~~sh
-python scripts/fetch_models.py --code2video --source hf
-python scripts/fetch_models.py --code2video --check
-python scripts/film.py start my-first-film --brief "风吹过稻田，一只白鹭贴着水面飞远了。" --top-p 0.9 -n 4
+python scripts/fetch_models.py --source ms --code2video
+python scripts/fetch_models.py --source ms --studio
 ~~~
 
-也可以传 `--source ms`。两处底模来源分别固定版本，art 和 bind 从本仓库的 [v2.0.0 发布附件](https://github.com/dy12021/clinamen/releases/tag/v2.0.0) 获取。只装模型不提供浏览器渲染环境，请同时配置上面的渲染依赖。渲染不依赖在线服务。
+安装器同时支持 Hugging Face 和魔搭。`--check` 离线核对相应配置，`--all-adapters` 仅获取全部任务权重和历史对照。渲染依赖需单独安装。[按场景选择下载范围、升级和核验](USAGE.md#安装与升级)
 
 ## 使用
 
@@ -226,6 +258,7 @@ print("，".join(look["keywords"]))
 | 生成底模 | [unsloth/Qwen3.5-9B-Base](https://huggingface.co/unsloth/Qwen3.5-9B-Base) 的文本部分，`CLINAMEN_BASE` |
 | 生成适配器 | [Clinamen v1 LoRA](https://huggingface.co/dy12021/Clinamen-9B-LoRA)，`CLINAMEN_ADAPTER`。默认启用，`--adapter base` 可只用底模 |
 | 指令底模 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B)，放在 `models/judge` 或设置 `CLINAMEN_JUDGE_BASE`。用于 Code2Video 设计、控制和可选复核，v1 单独运行时可省略 |
+| 3.0 新增 | 两步提炼 `models/impression02`、整幅画面 `models/frame`、文字提案 `models/prompt` 与 `models/review`、像素审美 `models/eye02` |
 | Code2Video 适配器 | 画风和动作使用 `models/art` 或 `CLINAMEN_ART`，数值曲线使用 `models/bind` 或 `CLINAMEN_BIND` |
 | 设备和超时 | `CLINAMEN_DEVICE` 默认 `cuda:0`，`CLINAMEN_TIMEOUT` 可设单次模型进程的超时秒数 |
 
@@ -237,7 +270,7 @@ print("，".join(look["keywords"]))
 
 ## 验证
 
-在仓库根目录执行以下命令。测试使用 CPU 张量、小型模拟分词器和模型进程替身，覆盖抽样分布、边界、按次传参、格式、校验失败与重放，无需下载模型。
+在仓库根目录执行以下命令。完整测试需要推理与渲染依赖、Playwright Chromium 和 FFmpeg。测试使用 CPU 张量、小型模拟分词器和模型进程替身，覆盖抽样分布、边界、按次传参、格式、校验失败与重放，无需下载模型。
 
 ~~~sh
 python -B -m unittest discover -s tests -v

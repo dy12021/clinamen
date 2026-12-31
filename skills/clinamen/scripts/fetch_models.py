@@ -9,7 +9,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from clinamen_runtime.paths import ADAPTER_SHA256, model_dir
+from clinamen_runtime.paths import ADAPTER_SHA256, model_dir, CATALOG, MANIFEST
 from clinamen_runtime.c2v_paths import CHECKS, RELEASE
 
 
@@ -42,20 +42,42 @@ for key in ("judge", "art", "bind"):
     FILES[key] = [(name, size, h) for name, (size, h) in CHECKS[key]["files"].items()]
 
 
+for role, spec in CATALOG.items():
+    FILES[role] = [(name, size, h) for name, (size, h) in spec["files"].items()]
+
+
 def source_url(role, name, source):
     hub, base_rev, adapter_rev = HUBS[source]
-    if role in ("art", "bind"):
-        return f"{RELEASE}/{role}-{name}"
+    if role in CATALOG:
+        sub = CATALOG[role]["path"]
+        path = name if sub == "." else sub + "/" + name
+        return f"{hub}/{MANIFEST['repo']}/resolve/{adapter_rev}/{path}"
     if role == "judge":
         model = CHECKS["judge"]
         return f"{hub}/{model['repo']}/resolve/{model[source]}/{name}"
-    revision = base_rev if role == "base" else adapter_rev
-    return f"{hub}/{REPOS[role]}/resolve/{revision}/{name}"
+    if role == "base":
+        return f"{hub}/{REPOS[role]}/resolve/{base_rev}/{name}"
+    raise ValueError(role)
 
 
-def roles_for(code2video=False, adapter_only=False, base_only=False):
-    bases = ("base", "judge") if code2video else ("base",)
-    adapters = ("adapter", "art", "bind") if code2video else ("adapter",)
+def roles_for(code2video=False, adapter_only=False, base_only=False, *,
+              studio=False, vision=False, vibe=False, all_adapters=False, selected=None):
+    if all_adapters:
+        return tuple(CATALOG)
+    if selected:
+        # Historical visual heads share the current centering statistics.
+        extra = ["eye02"] if any(v in ("eye01", "eye02-r8") for v in selected) else []
+        return tuple(dict.fromkeys([*selected, *extra]))
+    bases = ("judge",) if vision else ("base", "judge") if (code2video or studio or vibe) else ("base",)
+    adapters = () if vision else ("adapter",)
+    if code2video or studio:
+        adapters += ("art", "bind", "frame", "impression02")
+    if vibe:
+        adapters += ("art", "impression02")
+    if vibe or studio:
+        adapters += ("prompt", "review")
+    if vision or studio:
+        adapters += ("eye02",)
     return (() if adapter_only else bases) + (() if base_only else adapters)
 
 
@@ -75,7 +97,7 @@ def stream(url, part, size):
         offset = part.stat().st_size
     if offset >= size:
         return
-    headers = {"Accept-Encoding": "identity", "User-Agent": "Clinamen-v1"}
+    headers = {"Accept-Encoding": "identity", "User-Agent": "Clinamen-v3"}
     if offset:
         headers["Range"] = f"bytes={offset}-"
     with urlopen(Request(url, headers=headers), timeout=120) as response:
@@ -124,12 +146,22 @@ def main():
     parser.add_argument("--source", choices=HUBS, default="hf", help="hf = Hugging Face, ms = ModelScope")
     parser.add_argument("--check", action="store_true", help="verify local files offline without writing")
     parser.add_argument("--code2video", action="store_true",
-                        help="also install Qwen3.5-9B and both Code2Video adapters from the GitHub release")
+                        help="also install the instruction backbone, frame, impression02, art and bind")
+    parser.add_argument("--studio", action="store_true", help="install the regular video, Vibe and pixel review stack")
+    parser.add_argument("--all-adapters", action="store_true", help="all 22 published heads including research runs, no base weights")
+    parser.add_argument("--vision", action="store_true", help="instruction backbone and the visual head only")
+    parser.add_argument("--vibe", action="store_true", help="two backbones, cue, prompt and text comparison adapters")
+    parser.add_argument("--role", action="append", choices=sorted(CATALOG), help="download a specific adapter without backbones, repeatable")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--adapter-only", action="store_true", help="skip the base model")
     group.add_argument("--base-only", action="store_true", help="skip the adapter")
     args = parser.parse_args()
-    roles = roles_for(args.code2video, args.adapter_only, args.base_only)
+    profiles = [args.studio, args.code2video, args.vision, args.vibe, args.all_adapters, bool(args.role)]
+    if sum(profiles) > 1 or ((args.role or args.all_adapters) and args.base_only):
+        parser.error("Choose one profile or a list of --role options")
+    roles = roles_for(args.code2video, args.adapter_only, args.base_only,
+                      studio=args.studio, vision=args.vision, vibe=args.vibe,
+                      all_adapters=args.all_adapters, selected=args.role)
     if len(set(map(model_dir, roles))) != len(roles):
         raise ValueError("Use a separate directory for each backbone and adapter.")
     missing = []

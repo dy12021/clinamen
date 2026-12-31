@@ -44,7 +44,12 @@
     "c2v_prompt.py": "ab2600623b44dd978c6628f0c1f937d2fc842cfc995806ab8b62534de9741347",
     "c2v_spec.py": "6a5b6666c6c01929e92d8df51209e86b1e92d62e1e8e2027deafeb7c365ce43c",
     "c2v_art.py": "a3a766f72478e9c29e76fffc8aea629507161e3bb4860a9e5157881b95671800",
-    "c2v_bind.py": "32baa55d0947d476005e9ad8daeda1a45a2ec5b3cffb5a23c4fc67e0f8010cc6"
+    "c2v_bind.py": "32baa55d0947d476005e9ad8daeda1a45a2ec5b3cffb5a23c4fc67e0f8010cc6",
+    "c2v_frame.py": "9a06a397b678535725db5796212f1f926a848ce149d396225c5d57347bb2c5fa",
+    "contrast.py": "013b9c632b34037357e4d8fac148f1ddd02b3bde8247a5c94f011d7afec77f79",
+    "isolate.py": "f7c5c82d0908fdfc06c0cace5fe64d03eee7f0ccc9a3be7c47648317574b1ea5",
+    "vibe_format.py": "d49a7a93435d35be95d53641a3269afce4e3aeade44645a182120e86c6033d8e",
+    "c2v_staging.py": "6336676bc05a9b2a7a5760611b9aaa8d82a7451126c975fe476b9537419c457f"
   },
   "judge": {
     "repo": "Qwen/Qwen3.5-9B",
@@ -95,6 +100,101 @@
         6722759,
         "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
       ]
+    }
+  },
+  "frame": {
+    "sha256": "e5ca2cfd126c84cabf8f68138e10a416c7f09f5e2120c58f0441c25a4054ab87",
+    "template": "clinamen-frame-1",
+    "epoch": 3,
+    "config_sha256": "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e",
+    "files": {
+      "adapter_model.safetensors": [
+        18164648,
+        "e5ca2cfd126c84cabf8f68138e10a416c7f09f5e2120c58f0441c25a4054ab87"
+      ],
+      "adapter_config.json": [
+        1139,
+        "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+      ]
+    },
+    "identity": {
+      "initial_lora": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c"
+    }
+  },
+  "impression02": {
+    "sha256": "9839bfac0a9d26122c99f435f4bc6f099a0728836eadb88f1170487732b0d3f9",
+    "template": "clinamen-impression-02",
+    "epoch": 1,
+    "config_sha256": "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e",
+    "files": {
+      "adapter_model.safetensors": [
+        18164648,
+        "9839bfac0a9d26122c99f435f4bc6f099a0728836eadb88f1170487732b0d3f9"
+      ],
+      "adapter_config.json": [
+        1139,
+        "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+      ]
+    },
+    "identity": {
+      "initial_lora": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c"
+    }
+  },
+  "structure01": {
+    "sha256": "f3ff55335951181360beff1ada3e0b2b1b5f072b022cc47d6a6663ff2f5c896c",
+    "template": "clinamen-structure-01",
+    "epoch": 1,
+    "config_sha256": "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e",
+    "files": {
+      "adapter_model.safetensors": [
+        18164648,
+        "f3ff55335951181360beff1ada3e0b2b1b5f072b022cc47d6a6663ff2f5c896c"
+      ],
+      "adapter_config.json": [
+        1139,
+        "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+      ]
+    },
+    "identity": {
+      "initial_lora": "6f7b64708519ac516d75809b7f813c0ea68f84005c9d0c54a62e5ad83e47524c"
+    }
+  },
+  "prompt": {
+    "sha256": "b1997d1793989ff548240f7454deaaf289c1b139d290bf20e8fac28e9a392ce9",
+    "template": "clinamen-vibe-pilot-01",
+    "epoch": 4,
+    "config_sha256": "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e",
+    "files": {
+      "adapter_model.safetensors": [
+        18164648,
+        "b1997d1793989ff548240f7454deaaf289c1b139d290bf20e8fac28e9a392ce9"
+      ],
+      "adapter_config.json": [
+        1139,
+        "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+      ]
+    },
+    "identity": {
+      "initial_lora": null
+    }
+  },
+  "review": {
+    "sha256": "300c9654400bab894928016713dbde31afb0452f9b86d54e04d36a888daf732c",
+    "template": "clinamen-vibe-pilot-01",
+    "epoch": 2,
+    "config_sha256": "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e",
+    "files": {
+      "adapter_model.safetensors": [
+        18164648,
+        "300c9654400bab894928016713dbde31afb0452f9b86d54e04d36a888daf732c"
+      ],
+      "adapter_config.json": [
+        1139,
+        "8f0d50b2be50a8cd746cadc09d8b405fef8b7edf327aac08fe07bec8b5d0f28e"
+      ]
+    },
+    "identity": {
+      "initial_lora": null
     }
   }
 }

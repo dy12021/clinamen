@@ -1,5 +1,6 @@
 """Task-specific adapters for art direction after v1 cue sampling."""
 import torch
+from . import c2v_frame
 from .c2v_model import Engine, PeftModel, load, check_adapter, c2v_chat, c2v_art, c2v_bind, rank_pool
 
 class ArtEngine(Engine):
@@ -9,7 +10,7 @@ class ArtEngine(Engine):
         for key,path in additional.items():
             if key=='chat':raise ValueError('Reserved adapter name')
             self.info[key]=check_adapter(base,path,'chat')
-            if self.info[key]['template'] not in (c2v_chat.VERSION,c2v_art.VERSION,c2v_bind.VERSION):
+            if self.info[key]['template'] not in (c2v_chat.VERSION,c2v_art.VERSION,c2v_bind.VERSION,c2v_frame.VERSION):
                 raise ValueError('Expected an instruction adapter')
         if additional:
             # For a fair no-LoRA ablation, the baseline uses the exact prompt of the first adapter.

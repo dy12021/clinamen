@@ -20,7 +20,7 @@ import fetch_models
 class Distribution(unittest.TestCase):
     def test_installer_role_selection(self):
         self.assertEqual(fetch_models.roles_for(), ("base", "adapter"))
-        self.assertEqual(fetch_models.roles_for(True, True), ("adapter", "art", "bind"))
+        self.assertEqual(fetch_models.roles_for(True, True), ("adapter", "art", "bind", "frame", "impression02"))
         self.assertEqual(fetch_models.roles_for(True, False, True), ("base", "judge"))
         for role in fetch_models.roles_for(True):
             for name, size, sha in fetch_models.FILES[role]:
@@ -31,8 +31,9 @@ class Distribution(unittest.TestCase):
                     url = fetch_models.source_url(role, name, src)
                     self.assertTrue(url.startswith("https://"))
                     self.assertTrue(url.endswith(name))
-                    if role in ("art", "bind"):
-                        self.assertIn("/releases/download/v2.0.0/" + role + "-", url)
+                    if role in ("art", "bind", "impression02", "frame"):
+                        self.assertIn("/adapters/" + role + "/", url)
+                        self.assertIn("huggingface.co" if src=="hf" else "modelscope.cn", url)
                     if role == "judge":
                         self.assertIn(CHECKS[role][src], url)
 

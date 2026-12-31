@@ -22,6 +22,9 @@ def arguments():
         a.add_argument('--'+key,type=int,default=argparse.SUPPRESS)
     a.add_argument('--seconds',type=float)
     a.add_argument('-n',type=int,default=argparse.SUPPRESS)
+    a.add_argument('--staging',action='store_true',default=argparse.SUPPRESS,help='draw staging and camera motion')
+    a.add_argument('--frame-mode',default=argparse.SUPPRESS,choices=['auto','off','required'])
+    a.add_argument('--abstraction',default=argparse.SUPPRESS,choices=['auto','impression02','structure01','original'])
     for key in ('style','avoid','cue','seed','rank_min','rank_max','temperature','randomness','top_p','sampling','sampling_scope','adapter','judge'):
         ty=int if key in ('rank_min','rank_max','seed') else float if key in ('temperature','randomness','top_p') else str
         a.add_argument('--'+key.replace('_','-'),type=ty,default=argparse.SUPPRESS)

@@ -187,8 +187,20 @@ def load(base,device,adapter=None):
         from .paths import verify_adapter
         verify_adapter(Path(adapter))
     tok=AutoTokenizer.from_pretrained(base,local_files_only=True,trust_remote_code=False,padding_side="left")
-    lm,info=Qwen3_5ForCausalLM.from_pretrained(base,local_files_only=True,
+    import os
+    import transformers.modeling_utils as mu
+    reader = mu.safe_open
+    def local_reader(*a, **kw):
+        if kw.get("backend") == "mmap" and kw.get("device") == "cpu":
+            kw["backend"] = "pread"
+        return reader(*a, **kw)
+    try:
+        if os.name == "nt":
+            mu.safe_open = local_reader
+        lm,info=Qwen3_5ForCausalLM.from_pretrained(base,local_files_only=True,
             device_map={"":device},dtype=torch.bfloat16,use_safetensors=True,output_loading_info=True)
+    finally:
+        mu.safe_open = reader
     if any(info.get(k) for k in ("missing_keys","mismatched_keys","error_msgs")):
         raise RuntimeError(str(info)[:400])
     if lm.config.hidden_size!=4096 or len(lm.model.layers)!=32:

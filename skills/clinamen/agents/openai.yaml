@@ -1,4 +1,4 @@
 interface:
-  display_name: "Clinamen · 画风与灵感"
-  short_description: "从创意引子和文案做到代码动画，逐镜验证画风与动作并导出成片"
-  default_prompt: "用 $clinamen 把我的一句文案做成代码动画，自行选画风、分镜、渲染并检查成片。"
+  display_name: "Clinamen · 创意与画面设计"
+  short_description: "从一句需求到画面方案、代码动画、网页或小游戏，比较渲染结果。"
+  default_prompt: "用 $clinamen 为我的需求抽取不同的创作方向，选定后按原方案实现，并检查成品。"

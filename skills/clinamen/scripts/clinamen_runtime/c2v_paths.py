@@ -11,7 +11,7 @@ RELEASE = "https://github.com/dy12021/clinamen/releases/download/v2.0.0"
 
 
 def verify_template(version):
-    if version not in {CHECKS[role]["template"] for role in ("art", "bind")}:
+    if version not in {CHECKS[role]["template"] for role in ("art", "bind", "frame", "impression02", "structure01", "prompt", "review")}:
         raise ValueError("Code2Video template not supported")
     for name, expected in CHECKS["templates"].items():
         text = (ROOT / name).read_text("utf-8")

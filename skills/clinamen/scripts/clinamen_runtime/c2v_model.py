@@ -2,15 +2,15 @@
 import hashlib,json
 from pathlib import Path
 import torch
-from . import c2v_prompt, c2v_spec, c2v_chat, c2v_art, c2v_bind
-PROFILES={m.VERSION:m for m in (c2v_prompt,c2v_spec,c2v_chat,c2v_art,c2v_bind)}
+from . import c2v_frame, c2v_prompt, c2v_spec, c2v_chat, c2v_art, c2v_bind
+PROFILES={m.VERSION:m for m in (c2v_frame,c2v_prompt,c2v_spec,c2v_chat,c2v_art,c2v_bind)}
 from .associate import load,rank_pool
 from peft import PeftModel
 from .sampling import SamplingPolicy
 from .decoding import decode_lines
 from .open_vocab import propose
 from .stylewords import forbidden
-from .paths import verify_adapter, ADAPTER_SHA256
+from .paths import verify_adapter, ADAPTER_SHA256, CATALOG
 from .c2v_paths import CHECKS, verify_template
 
 def digest(file):
@@ -21,9 +21,12 @@ def check_adapter(base,folder,kind):
     if kind=='v1':
         verify_adapter(Path(folder))
         return {'template':'clinamen-v1','sha256':ADAPTER_SHA256}
-    role=next((role for role in ('art','bind') if CHECKS[role]['sha256']==digest(Path(folder)/'adapter_model.safetensors')),None)
+    fingerprint=digest(Path(folder)/'adapter_model.safetensors')
+    role=next((r for r in ('art','bind','frame','impression02','structure01') if CHECKS[r]['sha256']==fingerprint),None)
     if not role:raise ValueError('Unknown Code2Video adapter')
     data=CHECKS[role]
+    if digest(Path(folder)/'adapter_config.json')!=data['config_sha256']:
+        raise ValueError('Wrong adapter configuration')
     verify_template(data['template'])
     return data
 
@@ -70,15 +73,15 @@ class Engine:
         raw=[]
         for i in range(0,len(prompts),limit):
             seq=prompts[i:i+limit]
-            if mode=='bind' and policy.sampling_scope not in ('output','all'):
+            if mode in ('bind','direct') and policy.sampling_scope not in ('output','all'):
                 inp=self.tok(seq,return_tensors='pt',add_special_tokens=False,padding=True).to(self.lm.device)
-                ids=self.lm.generate(**inp,do_sample=False,max_new_tokens=72,stop_strings=['\n'],tokenizer=self.tok,
+                ids=self.lm.generate(**inp,do_sample=False,max_new_tokens=252 if mode=='direct' else 72,stop_strings=['\n'],tokenizer=self.tok,
                                      pad_token_id=self.tok.pad_token_id)[:,inp.input_ids.shape[1]:]
                 part=stats.setdefault('stages',{}).setdefault(mode,dict(tokens=0,method='greedy'))
                 part['tokens']+=int((ids!=self.tok.pad_token_id).sum())
                 raw.extend(self.tok.batch_decode(ids,skip_special_tokens=True))
             else:
-                limit_tokens=84 if mode=='design' else 72 if mode=='bind' else 132
+                limit_tokens={'direct':252,'design':84,'bind':72,'staging':300}.get(mode,132)
                 raw.extend(decode_lines(self.lm,self.tok,seq,seed+i,policy,mode,stats,trace,limit_tokens))
         return raw
     @torch.inference_mode()
